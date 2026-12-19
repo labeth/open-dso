@@ -224,3 +224,129 @@ reqLinks:
     version: v0.1.0
   status: claimed
   rationale: The SDS800X HD shows the core's user interface and front-panel model (CAP-DSO-FRONT-PANEL).
+- id: LNK-FAM-003-SDS1000DL-FPGA-IMAGES
+  parent: REQ-FAM-003
+  child: sds1000dl::CAP-SDS-FPGA-IMAGES
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ repository holds its board's FPGA images, part of its board-support package.
+- id: LNK-FAM-004-SDS1000DL-ACQUISITION
+  parent: REQ-FAM-004
+  child: sds1000dl::CAP-SDS-ACQUISITION
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ provides the core capability CAP-DSO-ACQUISITION.
+- id: LNK-FAM-004-SDS1000DL-TRIGGER
+  parent: REQ-FAM-004
+  child: sds1000dl::CAP-SDS-TRIGGER
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ provides the core capability CAP-DSO-TRIGGER.
+- id: LNK-FAM-004-SDS1000DL-ANALOG-FRONT-END
+  parent: REQ-FAM-004
+  child: sds1000dl::CAP-SDS-ANALOG-FRONT-END
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ provides the core capability CAP-DSO-ANALOG-FRONT-END.
+- id: LNK-FAM-004-SDS1000DL-ENHANCED-RESOLUTION
+  parent: REQ-FAM-004
+  child: sds1000dl::CAP-SDS-ENHANCED-RESOLUTION
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ provides the core capability CAP-DSO-ENHANCED-RESOLUTION.
+- id: LNK-FAM-004-SDS1000DL-MEASUREMENT
+  parent: REQ-FAM-004
+  child: sds1000dl::CAP-SDS-MEASUREMENT
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ provides the core capability CAP-DSO-MEASUREMENT.
+- id: LNK-FAM-004-SDS1000DL-AUTOSET
+  parent: REQ-FAM-004
+  child: sds1000dl::CAP-SDS-AUTOSET
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ provides the core capability CAP-DSO-AUTOSET.
+- id: LNK-FAM-004-SDS1000DL-SIGNAL-ANALYSIS
+  parent: REQ-FAM-004
+  child: sds1000dl::CAP-SDS-SIGNAL-ANALYSIS
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ provides the core capability CAP-DSO-SIGNAL-ANALYSIS.
+- id: LNK-FAM-004-SDS1000DL-COMPARE
+  parent: REQ-FAM-004
+  child: sds1000dl::CAP-SDS-COMPARE
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ provides the core capability CAP-DSO-COMPARE.
+- id: LNK-FAM-004-SDS1000DL-PROTOCOL-DECODE
+  parent: REQ-FAM-004
+  child: sds1000dl::CAP-SDS-PROTOCOL-DECODE
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ provides the core capability CAP-DSO-PROTOCOL-DECODE.
+- id: LNK-FAM-004-SDS1000DL-BUS-ANALYSIS
+  parent: REQ-FAM-004
+  child: sds1000dl::CAP-SDS-BUS-ANALYSIS
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ provides the core capability CAP-DSO-BUS-ANALYSIS.
+- id: LNK-FAM-004-SDS1000DL-SETTINGS
+  parent: REQ-FAM-004
+  child: sds1000dl::CAP-SDS-SETTINGS
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ provides the core capability CAP-DSO-SETTINGS.
+- id: LNK-FAM-004-SDS1000DL-SUPERVISED-OPERATION
+  parent: REQ-FAM-004
+  child: sds1000dl::CAP-SDS-SUPERVISED-OPERATION
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ provides the core capability CAP-DSO-SUPERVISED-OPERATION.
+- id: LNK-FAM-004-SDS1000DL-FIRMWARE-UPDATE
+  parent: REQ-FAM-004
+  child: sds1000dl::CAP-SDS-FIRMWARE-UPDATE
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ provides the core capability CAP-DSO-FIRMWARE-UPDATE.
+- id: LNK-FAM-004-SDS1000DL-DIAGNOSTICS
+  parent: REQ-FAM-004
+  child: sds1000dl::CAP-SDS-DIAGNOSTICS
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ provides the core capability CAP-DSO-DIAGNOSTICS.
+- id: LNK-FAM-005-SDS1000DL-WEB-UI
+  parent: REQ-FAM-005
+  child: sds1000dl::CAP-SDS-WEB-UI
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ serves the web UI.
+- id: LNK-FAM-005-SDS1000DL-REMOTE-PROGRAMMING
+  parent: REQ-FAM-005
+  child: sds1000dl::CAP-SDS-REMOTE-PROGRAMMING
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ serves SCPI over VXI-11.
+- id: LNK-FAM-006-SDS1000DL-FRONT-PANEL
+  parent: REQ-FAM-006
+  child: sds1000dl::CAP-SDS-FRONT-PANEL
+  pinned:
+    version: v0.2.0
+  status: claimed
+  rationale: The SDS1000DL+ operates from its own front panel and LCD.

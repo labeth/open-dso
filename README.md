@@ -47,7 +47,7 @@ roll, protocol and zone triggers, streams) is refused with its reason, as on a s
 |---|---|---|---|
 | [open-dso-core](https://github.com/labeth/open-dso-core) | The shared product: engine, HAL, renderer, web, SCPI, analysis, supervisor | used by the SDS1000CML+, the SDS1000DL+ and the SDS800X HD | public |
 | [open-sds1000cml](https://github.com/labeth/open-sds1000cml) | Siglent SDS1000CML+ (SDS1102CML+ and its same-board variants) | released (v1.2.x); main runs on the core | public |
-| [open-sds1000dl](https://github.com/labeth/open-sds1000dl) | Siglent SDS1000DL+ (SDS1022DL+ to SDS1202DL+) | release candidates (v0.x); runs on an SDS1000CML+ bench unit, not yet on a DL+ | public |
+| [open-sds1000dl](https://github.com/labeth/open-sds1000dl) | Siglent SDS1000DL+ (SDS1022DL+ to SDS1202DL+) | release candidate [v0.0.1](https://github.com/labeth/open-sds1000dl/releases/tag/v0.0.1) for testers; runs on an SDS1000CML+ bench unit, not yet on a DL+ | public |
 | [open-sds800xhd](https://github.com/labeth/open-sds800xhd) | Siglent SDS800X HD (SDS802X HD to SDS824X HD) | board layer complete; verified in simulation only, no unit yet | public |
 | [open-dho1000](https://github.com/labeth/open-dho1000) | Rigol DHO1000 | specifications; looking for someone with a unit to port it | public |
 
@@ -77,7 +77,8 @@ What it covers:
 
 - **Subsystems.** It composes the published models of the public repositories: `open-dso-core`
   (dependency `core`, subsystem `SUB-FAM-CORE`), `open-sds1000cml` (dependency `sds1000cml`,
-  subsystem `SUB-FAM-SDS1000CML`) and `open-sds800xhd` (dependency `sds800xhd`, subsystem
+  subsystem `SUB-FAM-SDS1000CML`), `open-sds1000dl` (dependency `sds1000dl`, subsystem
+  `SUB-FAM-SDS1000DL`) and `open-sds800xhd` (dependency `sds800xhd`, subsystem
   `SUB-FAM-SDS800XHD`). Their own models hold their requirements, architecture and
   decisions; this model reads only what they publish.
 - **Family requirements** (`REQ-FAM-*` in [`model/requirements.yml`](model/requirements.yml)): one
@@ -85,7 +86,7 @@ What it covers:
   level on every scope, the same web API, the same look, and no vendor material in any public
   repository, with the publication gate and how a scope joins this model. Each one either links to
   the capabilities the core and the scopes publish ([`model/req-links.yml`](model/req-links.yml):
-  `core::CAP-DSO-*`, `sds1000cml::CAP-SDS-*`, `sds800xhd::CAP-HD-*`) or realizes the family capability
+  `core::CAP-DSO-*`, `sds1000cml::CAP-SDS-*`, `sds1000dl::CAP-SDS-*`, `sds800xhd::CAP-HD-*`) or realizes the family capability
   `CAP-FAM-OPEN-FIRMWARE`, and is implemented by the documentation in this repository (its
   `TRLC-LINKS` markers). The requirements are `proposed` and the links `claimed` until the family
   owner reviews them.
@@ -115,7 +116,7 @@ for t in engdoc engtrace engview; do
 done
 # the composed repositories beside this one (existing checkouts are used as they are;
 # missing ones are cloned: open-dso-core at main, open-sds1000cml at main,
-# open-sds800xhd at main)
+# open-sds1000dl at main, open-sds800xhd at main)
 eval "$(scripts/workspace.sh ..)"
 scripts/generate.sh
 ```

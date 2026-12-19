@@ -24,6 +24,11 @@ catalog:
     name: SDS1000CML+ firmware
     definition: The scope repository for the Siglent SDS1000CML+ (SDS1102CML+ and its same-board variants); modelled
       by its own model (subsystem SUB-FAM-SDS1000CML).
+  - id: SYS-SDS1000DL
+    name: SDS1000DL+ firmware
+    definition: The scope repository for the Siglent SDS1000DL+ (SDS1022DL+ to SDS1202DL+), the SDS1000CML+ board
+      without acquisition SRAM; released as candidates, not yet run on a DL+; modelled by its own model (subsystem
+      SUB-FAM-SDS1000DL).
   - id: SYS-SDS800XHD
     name: SDS800X HD firmware
     definition: The scope repository for the Siglent SDS800X HD (SDS802X HD to SDS824X HD, one acquisition board),

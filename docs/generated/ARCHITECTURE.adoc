@@ -13,7 +13,7 @@
 
 == Introduction
 
-The open oscilloscope firmware family as a system of systems: the <<REF_IDX-CATALOG_SYS_CORE,shared core>>, which is the product, and one <<REF_IDX-CATALOG_TERM_BSP,board-support package>> per <<REF_IDX-CATALOG_SYS_SCOPE,scope>>. The <<REF_IDX-ENGMODEL_TERM_MODEL,model>> composes the public models (<<REF_IDX-CATALOG_OPEN_DSO_CORE,open-dso-core>>, the SDS1000CML+ and the SDS800X HD) and <<REF_IDX-ENGMODEL_TERM_STATE,states>> the rules every <<REF_IDX-CATALOG_SYS_SCOPE,scope>> keeps: one product family, one <<REF_IDX-CATALOG_SYS_CORE,shared core>>, the same <<REF_IDX-CATALOG_TERM_FEATURE_LEVEL,feature level>>, the same <<REF_IDX-CATALOG_TERM_WEB_API,web API>> and look, and no <<REF_IDX-CATALOG_TERM_VENDOR_MATERIAL,vendor material>> in any public repository.
+The open oscilloscope firmware family as a system of systems: the <<REF_IDX-CATALOG_SYS_CORE,shared core>>, which is the product, and one <<REF_IDX-CATALOG_TERM_BSP,board-support package>> per <<REF_IDX-CATALOG_SYS_SCOPE,scope>>. The <<REF_IDX-ENGMODEL_TERM_MODEL,model>> composes the public models (<<REF_IDX-CATALOG_OPEN_DSO_CORE,open-dso-core>>, the SDS1000CML+, the SDS1000DL+ and the SDS800X HD) and <<REF_IDX-ENGMODEL_TERM_STATE,states>> the rules every <<REF_IDX-CATALOG_SYS_SCOPE,scope>> keeps: one product family, one <<REF_IDX-CATALOG_SYS_CORE,shared core>>, the same <<REF_IDX-CATALOG_TERM_FEATURE_LEVEL,feature level>>, the same <<REF_IDX-CATALOG_TERM_WEB_API,web API>> and look, and no <<REF_IDX-CATALOG_TERM_VENDOR_MATERIAL,vendor material>> in any public repository.
 
 === Scope and Assumptions
 
@@ -208,6 +208,8 @@ a[href^="#SEC_VIEW_"] {
 |The repository (open-<model>) that holds one scope's board-support package; it starts private.
 |[[REF_CATALOG_SYS_SDS1000CML]]<<REF_IDX-CATALOG_SYS_SDS1000CML,SDS1000CML+ firmware>> (SYS-SDS1000CML)
 |The scope repository for the Siglent SDS1000CML+ (SDS1102CML+ and its same-board variants); modelled by its own model (subsystem SUB-FAM-SDS1000CML).
+|[[REF_CATALOG_SYS_SDS1000DL]]<<REF_IDX-CATALOG_SYS_SDS1000DL,SDS1000DL+ firmware>> (SYS-SDS1000DL)
+|The scope repository for the Siglent SDS1000DL+ (SDS1022DL+ to SDS1202DL+), the SDS1000CML+ board without acquisition SRAM; released as candidates, not yet run on a DL+; modelled by its own model (subsystem SUB-FAM-SDS1000DL).
 |[[REF_CATALOG_SYS_SDS800XHD]]<<REF_IDX-CATALOG_SYS_SDS800XHD,SDS800X HD firmware>> (SYS-SDS800XHD)
 |The scope repository for the Siglent SDS800X HD (SDS802X HD to SDS824X HD, one acquisition board), verified in simulation only; modelled by its own model (subsystem SUB-FAM-SDS800XHD).
 |[[REF_ENGMODEL_TERM_SECURITY_CONTEXT]]<<REF_IDX-ENGMODEL_TERM_SECURITY_CONTEXT,security context>> (TERM-SECURITY-CONTEXT)
@@ -1213,7 +1215,7 @@ This chapter renders the model as OpenSSF Gemara (https://gemara.openssf.org) do
 |0
 |-
 |Lexicon
-|20
+|21
 |===
 
 
@@ -1233,6 +1235,9 @@ This chapter shows the system architecture across hardware and software: hardwar
 |SUB-FAM-SDS1000CML
 |SDS1000CML+ firmware
 |`sds1000cml::public`
+|SUB-FAM-SDS1000DL
+|SDS1000DL+ firmware
+|`sds1000dl::public`
 |SUB-FAM-SDS800XHD
 |SDS800X HD firmware
 |`sds800xhd::public`
@@ -1253,6 +1258,11 @@ This chapter shows the system architecture across hardware and software: hardwar
 |`github.com/labeth/open-sds1000cml/model@v0`
 |`v0.2.0`
 |`sds1000cml`
+|`sds1000dl`
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0`
+|`v0.2.0`
+|`sds1000dl`
 |`sds800xhd`
 |`public`
 |`github.com/labeth/open-sds800xhd/model@v0`
@@ -2081,6 +2091,518 @@ This chapter shows the system architecture across hardware and software: hardwar
 |Watchdog keepalive
 |`public`
 |`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
+|`sds1000dl::ACT-HOST`
+|Remote instrument client
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::ACT-MAINTAINER`
+|Firmware maintainer
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::ACT-OPERATOR`
+|Instrument operator
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::ACT-SIGNAL`
+|Signal source
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-ACQUISITION`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-ANALOG-FRONT-END`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-AUTOSET`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-BUS-ANALYSIS`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-COMPARE`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-DIAGNOSTICS`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-ENHANCED-RESOLUTION`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-FIRMWARE-UPDATE`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-FPGA-IMAGES`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-FRONT-PANEL`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-MEASUREMENT`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-OFFLINE-VERIFICATION`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-PROTOCOL-DECODE`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-REMOTE-PROGRAMMING`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-SETTINGS`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-SIGNAL-ANALYSIS`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-SOUND`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-SUPERVISED-OPERATION`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-TRIGGER`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::CAP-SDS-WEB-UI`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::DEP-BROWSER`
+|Remote browser with WebGL
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::DEP-DEVICE`
+|Instrument Linux ARMv7
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::DEP-FPGA`
+|Volatile Cyclone configuration
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::DEP-HOST`
+|Development and operations host
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::DEP-USB`
+|Boot and A/B slots on FAT32 USB
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::DO-BITSTREAM`
+|FPGA image
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::DO-CAL`
+|Per-unit calibration
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::DO-DESCRIPTOR`
+|Host bank descriptor
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::DO-EPOCH`
+|Acquisition epoch
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::DO-FRAME`
+|Display and measurement frame
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::DO-HEALTH`
+|Health token
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::DO-PRECISION`
+|Precision Q8.8 record
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::DO-RAW`
+|Raw captured record
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::DO-SETTINGS`
+|Instrument settings
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::DO-UPDATE`
+|Update payload
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FG-APP`
+|Instrument application
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FG-BUILD`
+|Build and contracts
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FG-EVIDENCE`
+|Specifications and evidence
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FG-OTA`
+|Operations and boot
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FG-RTL`
+|Programmable logic
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FG-WEB`
+|Browser application
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-APP-ANALOG`
+|Analog front-end control
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-APP-APP`
+|Application composition root
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-APP-BUILD`
+|App Build
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-APP-BUILDINFO`
+|App Buildinfo
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-APP-BUS`
+|GPMC and coherent DMA
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-APP-CAL`
+|Calibration decoder
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-APP-ENGINE`
+|Acquisition board support
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-APP-FPGALOAD`
+|Volatile fabric loader
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-APP-IFACE`
+|App Iface
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-APP-LCD`
+|LCD rendering
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-APP-PANEL`
+|Panel policy and menus
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-APP-SCPI`
+|SCPI instrument language
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-APP-SETTINGS`
+|App Settings
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-APP-SRAMCAPTURE`
+|SRAM host backend
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-APP-WEB`
+|Web server and transport
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-FPGA-BUILD`
+|Fpga Build
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-OTA-AGENT`
+|Device operations agent
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-OTA-BOOT`
+|USB boot anchor
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-OTA-BUILD`
+|Ota Build
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-OTA-BUILDINFO`
+|Ota Buildinfo
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-OTA-DIAG`
+|Diagnostics stick
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-OTA-GPMC`
+|Ota Gpmc
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-OTA-OTACTL`
+|Host operations client
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-OTA-WATCHDOG`
+|Hardware watchdog service
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-REPOSITORY`
+|Repository
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-RTL-ACQ-SRAM-ADC-UNPACK`
+|Rtl Acq Sram Adc Unpack
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-RTL-ACQ-SRAM-INTERLEAVE`
+|Rtl Acq Sram Interleave
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-RTL-ACQ-SRAM-PRECISION`
+|Rtl Acq Sram Precision
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-RTL-ACQ-SRAM-PRECISION-TAIL`
+|Rtl Acq Sram Precision Tail
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-RTL-ACQ-SRAM-RECORD`
+|Rtl Acq Sram Record
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-RTL-ACQ-SRAM-TOP`
+|Rtl Acq Sram Top
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-RTL-ACQ-SRAM-TRANSPORT`
+|Rtl Acq Sram Transport
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-RTL-ACQ-TESTS`
+|Rtl Acq Tests
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-RTL-COMMON-DDIO-PAIR`
+|Rtl Common Ddio Pair
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-RTL-COMMON-GPMC-SLAVE`
+|Rtl Common Gpmc Slave
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-RTL-COMMON-LANE-IN`
+|Rtl Common Lane In
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-RTL-COMMON-TESTS`
+|Rtl Common Tests
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-RTL-PROBE`
+|Probe census image
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-SPECIFICATIONS`
+|Specifications
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-TOOLS`
+|Tools
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-WEB-APP-CONTROLS`
+|Web App Controls
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::FU-WEB-APP-SERIALTRIG`
+|Web App Serialtrig
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HW-ADC`
+|Analog converter bank
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HW-AFE`
+|Two-channel analog front end
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HW-FPGA`
+|Acquisition FPGA
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HW-HOST`
+|Operator development computer
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HW-INSTRUMENT`
+|SDS1102CML+ oscilloscope
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HW-LCD`
+|Instrument display
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HW-MAXV`
+|Factory address/control logic
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HW-NETWORK`
+|Ethernet interface
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HW-OSC`
+|Board reference oscillator
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HW-PANEL`
+|Keys, encoders and LEDs
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HW-POWER`
+|Optional Shelly power switch
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HW-SOC`
+|ARM host processor
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HW-SRAM`
+|External capture SRAM
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HW-USB`
+|USB boot storage
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HW-WATCHDOG`
+|SoC watchdog
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HWIF-ADC-ENCODE`
+|Five 100 MHz encode pairs; two legs clock different logical cores
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HWIF-ADC-LANES`
+|80 input lanes, registered and reordered into ten logical bytes
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HWIF-ANALOG`
+|Two conditioned analog channels with range, gain, offset and trigger paths
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HWIF-COUNTER`
+|K2 counter clock, G1 enable, K1 direction
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HWIF-DISPLAY`
+|RGB565 800 x 480 pixel display
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HWIF-GPMC`
+|16-bit data, byte address 2*selector; CS1 ABI differs by image
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HWIF-KEYS`
+|Key/encoder and LED connectivity; no claim current default image implements the matrix
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HWIF-NETWORK`
+|Remote control and data
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HWIF-REFERENCE`
+|100 MHz board reference to image-specific PLLs
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HWIF-SPI`
+|Relay and gain DAC devices are off the GPMC bus
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HWIF-SRAM`
+|32-bit DQ, synchronous burst transport at image-specific clocks, read pipeline and wrap accounting
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::HWIF-USB`
+|Boot storage, A/B slots and artifacts
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::IF-CONFIG`
+|Volatile FPGA configuration
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::IF-DEFAULT`
+|Owned default fabric ABI
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::IF-DMA`
+|Coherent record drain
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::IF-FRAME`
+|Binary waveform transport
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::IF-GPMC`
+|GPMC register bus
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::IF-HEALTH`
+|App liveness token
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::IF-HTTP`
+|Browser control API
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::IF-KEY`
+|Inherited key interrupt
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::IF-LCD`
+|Framebuffer surface
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::IF-OTA`
+|Operations control
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::IF-SCPI`
+|Remote instrument commands
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::IF-SPI`
+|Analog range and gain
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::IF-SRAM`
+|Legacy SRAM revisions 5–11
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::IF-WATCHDOG`
+|Watchdog keepalive
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
 |`sds800xhd::CAP-HD-ACQUISITION`
 |capability
 |`public`
@@ -3548,6 +4070,706 @@ This chapter shows the system architecture across hardware and software: hardwar
 |Diagnostics DONE screen
 |`public`
 |`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-001`
+|Single bus owner
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-002`
+|Inherited descriptors
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-003`
+|One startup path
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-004`
+|Fabric identity
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-005`
+|Volatile configuration
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-006`
+|Owner panic containment
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-007`
+|Frame ownership
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-008`
+|Responsive capture control
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-009`
+|Frame metadata
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-010`
+|Timebase planning
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-011`
+|Trigger qualification
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-012`
+|Acquisition modes
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-013`
+|Serial trigger gates
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-014`
+|Zone and mask gates
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-015`
+|Absolute analog state
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-016`
+|Calibration
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-018`
+|Protocol decoding
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-019`
+|Repetitive-waveform reconstruction
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-020`
+|Frame consumers
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-021`
+|LCD display
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-022`
+|Panel capabilities
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-023`
+|Web transport
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-024`
+|Remote instrument commands
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-025`
+|Capture health
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-026`
+|Agent watchdog
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-027`
+|Factory takeover policy
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-028`
+|Application slot supervision and recovery ladder
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-030`
+|Boot anchor
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-032`
+|SRAM identity
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-033`
+|Frozen recall
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-034`
+|Timing qualification gate
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-035`
+|Stream continuity
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-036`
+|Independent precision rate
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-037`
+|Precision compensation
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-038`
+|ADC lane mapping
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-039`
+|Chronological interleave
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-040`
+|Precision reduction
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-041`
+|Capture geometry
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-042`
+|Finite pre/post capture
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-043`
+|Recall bounds
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-044`
+|SRAM address accounting
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-049`
+|Host packet packing
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-052`
+|Host publication ownership
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-057`
+|Retained record metadata
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-058`
+|Epoch reset
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-066`
+|Bode transfer measurements
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-067`
+|Eye and jitter analysis
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-068`
+|Spectrogram
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-069`
+|Waveform export
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-070`
+|Spectral analysis
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-072`
+|Settings validation
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-074`
+|Interleave calibration phase
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-081`
+|CPU-visible DMA
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-082`
+|Legacy SRAM control
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-083`
+|Legacy SRAM status
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-084`
+|Legacy ADC snapshot
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-086`
+|Watchdog lifecycle
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-088`
+|Agent runtime configuration
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-089`
+|Settings snapshot persistence
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-090`
+|Debounced settings saving
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-091`
+|Calibration DC diagnostic
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-092`
+|Configuration container validation
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-095`
+|Calibrated offset conversion
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-096`
+|Software display coupling
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-097`
+|Probe display multiplier
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-098`
+|Trigger calibration selection
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-103`
+|Read-only inherited GPMC access
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-104`
+|Persisted agent control flags
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-109`
+|Host command transport
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-110`
+|Host file transfer and update initiation
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-111`
+|Host embedded broker startup
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-112`
+|Host relay recovery control
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-113`
+|Agent RPC dispatch and serialization
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-114`
+|Agent diagnostic responses
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-121`
+|Agent reboot confirmation gate
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-122`
+|Agent runtime initialization and shutdown
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-123`
+|Agent event callback delivery
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-124`
+|Agent command-line dispatch
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-125`
+|Browser presentation and Bode view controls
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-126`
+|Legacy uniformity status compatibility
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-127`
+|Acquisition diagnostics and tuning
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-128`
+|Board capture and recovery telemetry
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-129`
+|GPMC register and checked-pop access
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-131`
+|CS1 read-timing sweep
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-133`
+|GPMC region survey
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-135`
+|Panel event dispatch and indicators
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-136`
+|Panel menus and shared display state
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-137`
+|Panel autoset sweep
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-138`
+|Panel reference snapshots
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-139`
+|Panel mask acquisition workflow
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-140`
+|Panel super-resolution workflow
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-141`
+|Reference-locked interpolation stack
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-161`
+|Web hosting routing and client epoch
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-162`
+|Web control and configuration dispatch
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-163`
+|Web frame shaping and binary transport
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-164`
+|Web status scaling and measurement cache
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-167`
+|Application service composition
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-168`
+|Device display and screenshot composition
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-174`
+|Application version label
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-175`
+|Host operations command dispatch
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-176`
+|USB anchor agent-slot recovery
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-178`
+|OTA version label
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-180`
+|Synthetic browser regression harnesses
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-181`
+|Browser numerical regression harnesses
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-182`
+|Web inline-content regression policy
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-186`
+|Reduced-rate stream mailbox sealing
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-188`
+|Selected GPMC transfers and qualified read completion
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-189`
+|DDR output pairing
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-190`
+|Input lane registration and activity monitoring
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-201`
+|Eye acquisition and optimization control
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-202`
+|Browser viewport and pointer interaction
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-203`
+|Browser math traces and stored references
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-204`
+|Browser shared state and operator controls
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-205`
+|Precision snapshot model fitting
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-206`
+|Browser serial trigger configuration
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-207`
+|Browser decoder selection and capture review
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-210`
+|Reproducible FPGA image build
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-211`
+|LCD task workspaces
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-212`
+|Full-screen settings sheets
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-213`
+|Workspace knob tools
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-214`
+|BUS workspace
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-215`
+|Eye diagram and jitter on both surfaces
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-216`
+|SPECTRUM workspace
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-217`
+|MEASURE workspace
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-218`
+|COMPARE workspace and stacked master
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-219`
+|Web task workspaces
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-220`
+|Phone remote
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-221`
+|Screen saver
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-222`
+|Decoder Auto fills in the settings
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-223`
+|AUTO in BUS frames the bus for reading
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-224`
+|AUTO frames the signal for the workspace's task
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-225`
+|AUTO leaves no trace clipped
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-226`
+|AUTO from a page frames the page's workspace
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-227`
+|The web page shows the scope's references
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-228`
+|BUS Stream view
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-229`
+|SPI, UART and I2C decoded on the samples
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-230`
+|SPI data delay
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-231`
+|Converters brought up and checked after every image load
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-238`
+|Detection and frame start of the protocols beyond the first ten
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-240`
+|Decoded stream of the protocols beyond the first ten
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-241`
+|Bus layers
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-242`
+|SPI chip layers
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-243`
+|I2C device layers
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-244`
+|UART layers
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-247`
+|Bus layers chosen on their evidence
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-248`
+|Bus layer transactions as hardware trigger matches
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-256`
+|Detection of the protocols beyond the first thirty
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-257`
+|Hardware frame start of the protocols beyond the first thirty
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-260`
+|Decoded stream of the protocols past the thirtieth
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-265`
+|Listen to the probe
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-266`
+|Level meters
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-267`
+|Tuner, pitch strip, V/oct and drift
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-268`
+|Envelope (ADSR) capture
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-269`
+|Modulation
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-270`
+|Audio spectrum and harmonics
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-271`
+|Input against output
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-272`
+|Pitch-locked cycle on the FPGA's edge
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-273`
+|SOUND on the LCD
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-274`
+|SOUND on the web page and the phone
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-275`
+|SOUND takes on STOP and on the FPGA's trigger
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-276`
+|SOUND's drift log ends with SOUND
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-277`
+|The scope's keys take the acquisition back from a SOUND page
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-278`
+|The bus drawn as what it carries
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-279`
+|Hear the MIDI bus
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-280`
+|Digital audio off the bus
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-281`
+|The bus drawn on the scope's screen
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-284`
+|Diagnostics stick, passive stage
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-285`
+|Diagnostics stick, active stage
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-287`
+|Diagnostics gate before the active stage
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-288`
+|Diagnostics takeover stage and ball census
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-289`
+|Diagnostics run of this firmware's app
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-290`
+|Diagnostics front end and trigger tests
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-291`
+|Diagnostics memory, panel and processor tests
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-292`
+|Diagnostics DONE screen
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-293`
+|One-channel 500 MS/s mode
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
 |`sds800xhd::REQ-HD-001`
 |Launch and takeover
 |`public`
@@ -3651,6 +4873,38 @@ This chapter shows the system architecture across hardware and software: hardwar
 |traceability
 |`public`
 |`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
+|`sds1000dl::VIEW-COMMUNICATION`
+|communication
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::VIEW-DEPLOYMENT`
+|deployment
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::VIEW-FLOWS`
+|interaction-flow
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::VIEW-HARDWARE`
+|deployment
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::VIEW-LIFECYCLE`
+|state-lifecycle
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::VIEW-SECURITY`
+|security
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::VIEW-SYSTEM`
+|architecture-intent
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::VIEW-TRACEABILITY`
+|traceability
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
 |===
 
 === Composition Findings
@@ -3695,6 +4949,11 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds800xhd::REQ-HD-016` (status not available): The instrument shall confine its writes to p12's root outside p12's updatefile and usr/upgrade directories, never writing the boot, kernel, vendor system or factory-data partitions, a U-Boot environment, a raw eMMC block device, the eFuses or the BBRAM, nor loading an open PL image whose board facts are not all verified.
 ** link LNK-FAM-003-SDS800XHD-SIMULATION (unchanged, *CLAIMED*: not yet reviewed) to `sds800xhd::CAP-HD-SIMULATION`: Verify the firmware in the tier-1 simulator against a private reference run.
 *** `sds800xhd::REQ-HD-014` (status not available): The instrument shall pass the simulator parity harness for every board interface area against the start-up registers of a private reference run.
+** link LNK-FAM-003-SDS1000DL-FPGA-IMAGES (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-FPGA-IMAGES`: Ship FPGA images built reproducibly that meet timing, and configure the fabric only with a valid image whose identity is checked before acquisition starts.
+*** `sds1000dl::REQ-SDS-004` (status not available): The instrument shall verify the loaded image identity before starting its acquisition engine.
+*** `sds1000dl::REQ-SDS-005` (status not available): The instrument shall configure the Cyclone through CS3 selector 7 during controlled bring-up.
+*** `sds1000dl::REQ-SDS-092` (status not available): The instrument shall validate passive-serial container length and bit order before configuration writes unless the corresponding explicit override is selected.
+*** `sds1000dl::REQ-SDS-210` (status not available): The instrument shall provide an FPGA image build that publishes a bitstream only from a fresh project at the image's recorded seed whose clocks all meet timing.
 * *REQ-FAM-004*: The scope shall provide each core capability its hardware supports.
 ** link LNK-FAM-004-SDS1000CML-ACQUISITION (unchanged, *CLAIMED*: not yet reviewed) to `sds1000cml::CAP-SDS-ACQUISITION`: Acquire both channels through the acquisition FPGA at the requested timebase and acquisition mode, as a live stream or a finite pre- and post-trigger record held for recall, with every published frame carrying the metadata needed to interpret it and every lost or stale sample reported rather than hidden.
 *** `sds1000cml::REQ-SDS-002` (status not available): The instrument shall reuse boot GPMC and key descriptors without freshly opening or closing them.
@@ -3868,6 +5127,155 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds800xhd::REQ-HD-011` (status not available): The instrument shall keep its instrument state on p12, written with fsync, and recall it at power-on.
 ** link LNK-FAM-004-SDS800XHD-SUPERVISION (unchanged, *CLAIMED*: not yet reviewed) to `sds800xhd::CAP-HD-SUPERVISION`: Run and update the app under the core's supervisor with A/B slots and rollback.
 *** `sds800xhd::REQ-HD-012` (status not available): The instrument shall run its app from A/B slots on p12 under the core's supervisor and roll back an app whose health token stops.
+** link LNK-FAM-004-SDS1000DL-ACQUISITION (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-ACQUISITION`: Acquire both channels through the acquisition FPGA at the requested timebase and acquisition mode, as a live stream or a finite pre- and post-trigger record held for recall, with every published frame carrying the metadata needed to interpret it and every lost or stale sample reported rather than hidden.
+*** `sds1000dl::REQ-SDS-002` (status not available): The instrument shall reuse boot GPMC and key descriptors without freshly opening or closing them.
+*** `sds1000dl::REQ-SDS-006` (status not available): The instrument shall park a panicked acquisition owner while preserving descriptors for supervisor recovery.
+*** `sds1000dl::REQ-SDS-007` (status not available): The instrument shall publish frames through the shared acquisition loop and fan-out without mutating frames retained by consumers.
+*** `sds1000dl::REQ-SDS-008` (status not available): The instrument shall service control requests during bounded capture waits.
+*** `sds1000dl::REQ-SDS-009` (status not available): The instrument shall set the sample and mode metadata required to interpret each published frame.
+*** `sds1000dl::REQ-SDS-010` (status not available): The instrument shall select a capture and display plan for the requested timebase.
+*** `sds1000dl::REQ-SDS-012` (status not available): The instrument shall apply the supported averaging, enhanced-resolution and peak policies for the active acquisition path.
+*** `sds1000dl::REQ-SDS-020` (status not available): The instrument shall share one engine frame stream with display and remote consumers.
+*** `sds1000dl::REQ-SDS-032` (status not available): The instrument shall reject unsupported SRAM identities and invalid capture geometry before writes.
+*** `sds1000dl::REQ-SDS-033` (status not available): The instrument shall preserve a frozen record across repeated and partial host recalls.
+*** `sds1000dl::REQ-SDS-034` (status not available): The instrument shall verify complete counter recall when selecting faster revision-10 GPMC timing.
+*** `sds1000dl::REQ-SDS-035` (status not available): The instrument shall validate bank ordinals and retain ownership until copied samples are safe.
+*** `sds1000dl::REQ-SDS-038` (status not available): The instrument shall map eighty sampled lanes into the declared ten logical ADC bytes.
+*** `sds1000dl::REQ-SDS-039` (status not available): The instrument shall order the five-phase converter stream chronologically before SRAM packing.
+*** `sds1000dl::REQ-SDS-041` (status not available): The instrument shall reject zero posthistory and total capture counts exceeding SRAM capacity.
+*** `sds1000dl::REQ-SDS-042` (status not available): The instrument shall retain a bounded pretrigger ring and finish the requested posttrigger history.
+*** `sds1000dl::REQ-SDS-043` (status not available): The instrument shall accept only recall windows contained in the frozen record.
+*** `sds1000dl::REQ-SDS-044` (status not available): The instrument shall count every transport clock advance including pipeline flush pulses.
+*** `sds1000dl::REQ-SDS-049` (status not available): The instrument shall pack valid source words while preserving an odd final word.
+*** `sds1000dl::REQ-SDS-052` (status not available): The instrument shall release a published bank only with its matching current token.
+*** `sds1000dl::REQ-SDS-057` (status not available): The instrument shall preserve independently frozen record metadata across rejected requests and idle setting edits.
+*** `sds1000dl::REQ-SDS-058` (status not available): The instrument shall invalidate in-flight ownership and command state across reset or loss of clock lock.
+*** `sds1000dl::REQ-SDS-081` (status not available): The instrument shall make DMA output coherent before CPU consumers validate or publish samples.
+*** `sds1000dl::REQ-SDS-082` (status not available): The instrument shall serialize legacy SRAM control commands through the CS1 register protocol with acknowledgement and cancellable waits.
+*** `sds1000dl::REQ-SDS-083` (status not available): The instrument shall expose legacy SRAM acquisition state, record geometry, sample format, sample rate and data-fault metadata.
+*** `sds1000dl::REQ-SDS-084` (status not available): The instrument shall return ten logical ADC bytes after the legacy snapshot command completes.
+*** `sds1000dl::REQ-SDS-126` (status not available): The instrument shall retain the existing cross-frame uniformity fields in its status document with neutral values when the active acquisition loop does not calculate them.
+*** `sds1000dl::REQ-SDS-127` (status not available): The instrument shall expose shared-loop snapshots, bounded web command history, board diagnostics and the board's tuning document through the existing API.
+*** `sds1000dl::REQ-SDS-128` (status not available): The instrument shall report board acquisition and read-error counters, converter health and recovery findings through diagnostics while retaining the existing status schema.
+*** `sds1000dl::REQ-SDS-129` (status not available): The instrument shall encode inherited-descriptor register transactions, guard normal writes and expose checked pop operations that report transfer failures.
+*** `sds1000dl::REQ-SDS-131` (status not available): The instrument shall validate supported CS1 read-timing candidates, compare repeated candidate and baseline drains and attempt restoration of the starting timing between sweep steps.
+*** `sds1000dl::REQ-SDS-133` (status not available): The instrument shall expose chip-select configuration decoding and explicitly requested read-only mapped region samples.
+*** `sds1000dl::REQ-SDS-163` (status not available): The instrument shall shape captured frame data into windowed or deep-record binary responses with optional raw and precision payloads.
+*** `sds1000dl::REQ-SDS-186` (status not available): The instrument shall use the reduced-rate stream tap to retain each in-flight packet until destination acknowledgement, include a word accepted with stop, seal the final partial or empty transfer, and latch overload rather than overwrite an unacknowledged packet.
+*** `sds1000dl::REQ-SDS-188` (status not available): The instrument shall capture selected GPMC writes with their selector and data, drive the shared bus only during selected reads, and emit one read-completion pop with the retained selector when qualified-read mode is enabled.
+*** `sds1000dl::REQ-SDS-189` (status not available): The instrument shall emit the high and low values on successive output clock edges and provide complementary differential outputs where a DDR pair is used.
+*** `sds1000dl::REQ-SDS-190` (status not available): The instrument shall register input lanes through two stages, accumulate observed high and low activity until gate reset, and saturate transition counts within each configured monitoring window.
+*** `sds1000dl::REQ-SDS-231` (status not available): The instrument shall, after every configuration of the acquisition FPGA (at start and after every image load), restart the converters' encode clocks and check that every converter core converts, check again every minute while acquiring and on a full-rate record with a held core, bring cores that hold one code under a moving input back by restarting the encode clocks and then by loading the image again, and show a notice and a status flag naming the converters that stay stuck.
+*** `sds1000dl::REQ-SDS-293` (status not available): The instrument shall sample a lone real-time channel at 50 ns/div or faster on all four converter cores a quarter encode period apart.
+** link LNK-FAM-004-SDS1000DL-TRIGGER (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-TRIGGER`: Trigger on edges and levels, on zones and golden masks, and in the FPGA on the frame start and content of a decoded serial bus.
+*** `sds1000dl::REQ-SDS-011` (status not available): The instrument shall qualify capture publication using the selected trigger policy.
+*** `sds1000dl::REQ-SDS-013` (status not available): The instrument shall gate captured-frame publication using registered protocol matchers.
+*** `sds1000dl::REQ-SDS-014` (status not available): The instrument shall evaluate configured zones and golden masks against captured samples.
+*** `sds1000dl::REQ-SDS-098` (status not available): The instrument shall select the channel and detent trigger calibration for probe-referred trigger voltage conversion.
+*** `sds1000dl::REQ-SDS-206` (status not available): The instrument shall derive serial trigger settings from browser decode roles and install a valid match configuration before requesting arming.
+*** `sds1000dl::REQ-SDS-248` (status not available): The instrument shall set the serial trigger's match from the selected packet's transaction as its layer names it, as the bus's own match tokens and I2C address, for the FPGA's matcher to trigger on.
+*** `sds1000dl::REQ-SDS-257` (status not available): The instrument shall trigger in the FPGA on the frame start and on unit values of each protocol of REQ-SDS-250 to REQ-SDS-255, using the qualify image's symbol trigger, with AUTO in BUS arming that frame start.
+** link LNK-FAM-004-SDS1000DL-ANALOG-FRONT-END (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-ANALOG-FRONT-END`: Set each channel's vertical scale, offset, coupling, bandwidth limit and probe factor, and report the signal in absolute volts at the probe tip, corrected with the unit's own calibration and with a safe default when that calibration is missing or invalid.
+*** `sds1000dl::REQ-SDS-015` (status not available): The instrument shall emit seeded absolute analog range and gain settings through SPI.
+*** `sds1000dl::REQ-SDS-016` (status not available): The instrument shall decode and validate per-unit calibration data with a fallback path.
+*** `sds1000dl::REQ-SDS-074` (status not available): The instrument shall apply interleave correction only with valid record-phase metadata.
+*** `sds1000dl::REQ-SDS-091` (status not available): The instrument shall compute DC diagnostic volts using (mean ADC code - 128) * calibration gain / 110 for the selected channel and range.
+*** `sds1000dl::REQ-SDS-095` (status not available): The instrument shall convert requested offset volts to a calibrated DAC code with the implemented per-tier slope and range clamps.
+*** `sds1000dl::REQ-SDS-096` (status not available): The instrument shall apply the selected DC, AC or ground display transform without issuing a coupling relay write.
+*** `sds1000dl::REQ-SDS-097` (status not available): The instrument shall retain each channel probe multiplier independently of analog gain programming.
+** link LNK-FAM-004-SDS1000DL-ENHANCED-RESOLUTION (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-ENHANCED-RESOLUTION`: Raise the effective resolution of a capture beyond the converters' eight bits, by precision-rate reduction of the sample stream and by reference-locked reconstruction of a repetitive waveform, with the gain and bandwidth cost of each setting stated.
+*** `sds1000dl::REQ-SDS-019` (status not available): The instrument shall reconstruct repetitive waveform samples using the configured alignment and stacking method.
+*** `sds1000dl::REQ-SDS-036` (status not available): The instrument shall retain the selected precision sample rate when the view timebase changes.
+*** `sds1000dl::REQ-SDS-037` (status not available): The instrument shall preserve Q8.8 fractions and record boundaries during FIR conditioning.
+*** `sds1000dl::REQ-SDS-040` (status not available): The instrument shall support raw storage and legal power-of-two precision reductions without truncating Q8.8 fractions.
+*** `sds1000dl::REQ-SDS-140` (status not available): The instrument shall seed a reference stack, expose channel and gate controls, accumulate new frames, and publish compensated review means on selected stop criteria or sample-rate changes.
+*** `sds1000dl::REQ-SDS-141` (status not available): The instrument shall support gated reference matching, occurrence accumulation on a fine interpolation grid, reference-preserving reset and resolution-estimate reporting.
+*** `sds1000dl::REQ-SDS-205` (status not available): The instrument shall fit selected browser capture windows to sinusoidal, triangular or harmonic models and display model residuals separately from acquisition data.
+** link LNK-FAM-004-SDS1000DL-MEASUREMENT (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-MEASUREMENT`: Measure voltage and timing parameters of a trace, with running statistics and time and voltage cursors.
+*** `sds1000dl::REQ-SDS-164` (status not available): The instrument shall expose status and calibrated display scales and cache derived measurements using its frame and configuration key.
+*** `sds1000dl::REQ-SDS-217` (status not available): The instrument shall show running measurement statistics (current, mean, minimum, maximum, standard deviation and count) for the chosen parameters, with time and voltage cursors moved by Adjust and Horizontal Position.
+** link LNK-FAM-004-SDS1000DL-AUTOSET (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-AUTOSET`: Frame an unknown signal automatically for the task of the active workspace, from the front panel or the web page, leaving no trace clipped.
+*** `sds1000dl::REQ-SDS-137` (status not available): The instrument shall offer a cancellable autoset sweep using live-frame measurements to select timebase, vertical scale, centering and trigger level, with a no-signal scale restoration path.
+*** `sds1000dl::REQ-SDS-224` (status not available): The instrument shall, when AUTO is pressed outside the BUS workspace, frame the signal for the workspace's task, with about two cycles and the swing on about six divisions in SCOPE, at least ten cycles, the largest swing that stays on the screen and the cursors on one period and on the top and base in MEASURE, at least fifty cycles of the FFT source on a sampled timebase with the largest swing on the screen and the marker on its fundamental in SPECTRUM, and in COMPARE the setup a mask or reference was stored at.
+*** `sds1000dl::REQ-SDS-225` (status not available): The instrument shall, after the autoset's vertical fit and again on the screen it leaves, step a channel whose capture runs past the screen's top or bottom for a stretch to the next coarser V/div and centre it again.
+*** `sds1000dl::REQ-SDS-226` (status not available): The instrument shall, when AUTO is pressed on the web page, run the AUTO of the workspace the page shows, whichever workspace the LCD shows, and leave the LCD's workspace as it is.
+** link LNK-FAM-004-SDS1000DL-SIGNAL-ANALYSIS (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-SIGNAL-ANALYSIS`: Analyse a signal in the frequency and timing domains: spectrum with peaks and distortion, spectrogram, Bode transfer sweeps, and the eye diagram and jitter of a serial line.
+*** `sds1000dl::REQ-SDS-066` (status not available): The instrument shall compute transfer magnitude and phase for externally driven sweep points.
+*** `sds1000dl::REQ-SDS-067` (status not available): The instrument shall stop incompatible eye accumulation when channel or calibration scale changes.
+*** `sds1000dl::REQ-SDS-068` (status not available): The instrument shall maintain the configured FFT-over-time waterfall.
+*** `sds1000dl::REQ-SDS-070` (status not available): The instrument shall compute the selected channel spectrum with frequency-scaled peak output.
+*** `sds1000dl::REQ-SDS-125` (status not available): The instrument shall format browser labels and present Bode point sets with arm, clear, channel and enlarge controls.
+*** `sds1000dl::REQ-SDS-201` (status not available): The instrument shall acquire raw eye records with generation and sequence guards and search supported timebase settings for a lockable serial signal.
+*** `sds1000dl::REQ-SDS-215` (status not available): The instrument shall fold the decoded data line at the recovered bit period into a two-UI eye and report bit rate, UI, crossing level, the UIs folded, eye height, eye width, rise and fall times, TIE jitter RMS and peak to peak, RJ / DJ and period and cycle-to-cycle jitter, shown as bounds when the sample interval limits them, with the same picture and figures in the same order on the LCD and the web.
+*** `sds1000dl::REQ-SDS-216` (status not available): The instrument shall show the FFT with a peak table (frequency, level, level relative to the largest peak, harmonic number), THD and a movable peak marker, beside a small time trace, and cycle FFT, spectrogram and Bode when F3 is pressed again.
+** link LNK-FAM-004-SDS1000DL-COMPARE (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-COMPARE`: Compare the live trace against stored references, golden masks and math traces, and average a repeating signal into a master reference.
+*** `sds1000dl::REQ-SDS-138` (status not available): The instrument shall capture and expose two display-code reference slots with independent visibility and a clear operation.
+*** `sds1000dl::REQ-SDS-139` (status not available): The instrument shall offer a background golden-mask build from distinct eligible frames on the trigger-source channel and controls for mask mode, tolerance and failure counters.
+*** `sds1000dl::REQ-SDS-203` (status not available): The instrument shall provide code-domain channel arithmetic, selected-tone residual traces and the scope's waveform references for browser display.
+*** `sds1000dl::REQ-SDS-218` (status not available): The instrument shall compare the live trace against references, the mask and math with a live difference readout, average N captures of a repeating signal into a master when F5 is pressed again in COMPARE, store it as REF A, build the mask from it, restore the previous acquisition so live captures are tested raw, and refuse a master from a signal that does not repeat, saying how to fix the trigger.
+*** `sds1000dl::REQ-SDS-227` (status not available): The instrument shall keep REF A and REF B on the scope, show on the web page the references the scope holds with the setup and probes they were stored at, and store, show, hide and delete them on the scope when the page does.
+** link LNK-FAM-004-SDS1000DL-PROTOCOL-DECODE (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-PROTOCOL-DECODE`: Decode serial, remote-control, sensor and debug protocols from the captured channels, detect an unknown bus and fill in its settings, and stream the decoded transcript, with the device and the browser decoding a capture alike.
+*** `sds1000dl::REQ-SDS-018` (status not available): The instrument shall provide the ten protocol decoder families present in the source.
+*** `sds1000dl::REQ-SDS-207` (status not available): The instrument shall dispatch configured browser decoding and maintain bounded transcript history and watch-capture review state.
+*** `sds1000dl::REQ-SDS-214` (status not available): The instrument shall auto-detect the bus and turn decoding on when the BUS workspace is entered with decoding off, list complete packets with their bytes as hex and as a separate left-aligned string column in fixed columns that hold still while the same messages repeat, default the decode strip to hex, let the user select packets and pick bytes to trigger on, and cycle the packets, an eye diagram and a decoded stream when F2 is pressed again.
+*** `sds1000dl::REQ-SDS-222` (status not available): The instrument shall, when Auto is chosen as the decode protocol, detect the bus once and write its protocol, channel roles, rate, SPI mode and bit order into the decoder settings that every decode, stream and serial trigger then uses, and detect it once more when settings it filled in have decoded nothing for about two seconds of captures after decoding the bus.
+*** `sds1000dl::REQ-SDS-223` (status not available): The instrument shall, when AUTO is pressed in the BUS workspace, forget the bus decoded, fit the vertical with the threshold midway, detect the bus again and fill in the decoder settings, and put the hardware trigger on the start of the bus's frames with a timebase that shows whole messages with every bit resolved.
+*** `sds1000dl::REQ-SDS-228` (status not available): The instrument shall, while the BUS workspace shows its Stream view, stream the bus the decoder settings name (in hardware, or in software for REQ-SDS-240) with the stop the BUS sheet holds and show its transcript, and end that stream when the view is left.
+*** `sds1000dl::REQ-SDS-229` (status not available): The instrument shall decode two-wire SPI, UART and I2C in the FPGA from the converters' samples, timing each line's edges by interpolation between samples, and trigger on the decoded bytes for SPI clocks up to 104 MHz, UART rates up to 62.5 MBd and I2C clocks up to 3.4 MHz.
+*** `sds1000dl::REQ-SDS-230` (status not available): The instrument shall read SPI's data line, in the FPGA's receiver on the samples and in the software decoders, at the data delay the BUS sheet holds after the clock's sampling edge (on Auto, the middle of the data's eye measured on the full-rate record), and show the delay and the timing margin left each side of it.
+*** `sds1000dl::REQ-SDS-238` (status not available): The instrument shall, on Auto and AUTO in BUS, detect each protocol of REQ-SDS-232 to REQ-SDS-236 from an edge-triggered capture, naming it only on its own check, fill in its settings and arm its frame-start match on the FPGA's serial trigger.
+*** `sds1000dl::REQ-SDS-240` (status not available): The instrument shall stream each protocol of REQ-SDS-232 to REQ-SDS-236 into the decoded-stream transcript, gap-free where its shortest feature spans three and a half buckets of the gap-free stream, and as back-to-back records otherwise, and show which of the two it streams in.
+*** `sds1000dl::REQ-SDS-256` (status not available): The instrument shall, on Auto and AUTO in BUS, name each protocol of REQ-SDS-250 to REQ-SDS-255 from a capture only on its own evidence (its checks, its timing classes or its handshake) and fill in its settings, without naming any other protocol's capture as one of them.
+*** `sds1000dl::REQ-SDS-260` (status not available): The instrument shall stream each protocol of REQ-SDS-250 to REQ-SDS-255 into the decoded-stream transcript as REQ-SDS-240 streams its protocols, gap-free or as back-to-back records, and show which of the two it streams in.
+** link LNK-FAM-004-SDS1000DL-BUS-ANALYSIS (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-BUS-ANALYSIS`: Read a decoded bus as the transactions of the chip or protocol layer it carries, and present it as what it carries: MIDI notes and files, light levels, key presses and digital audio.
+*** `sds1000dl::REQ-SDS-241` (status not available): The instrument shall read the packets of a decoded SPI, I2C, UART, 1-Wire, MDIO or USB bus as the transactions of the chip or protocol layer chosen for that bus, and name each transaction in the BUS packet list, the decode strip and the web page's packet table.
+*** `sds1000dl::REQ-SDS-242` (status not available): The instrument shall name the transactions of an SPI flash, an SD card in SPI mode, AVR in-system programming, nRF24L01, nRF905, CC1101, RFM12, MRF24J40, ENC28J60, ST25R39xx, ADXL345, ADNS-5020, ADE7758, ADF4350/1, AD5626, AD7910/20, LTC2421/2, MAX7219/21, X2444, RGB LED strings, an NES gamepad and SSI32 from the bytes of one SPI data line.
+*** `sds1000dl::REQ-SDS-243` (status not available): The instrument shall name the transfers of EDID, an XFP module, 24xx EEPROMs, the DS1307 and RTC-8564 clocks, ATSHA204A, MLX90614, a Wii Nunchuk, HDCP, LM75, LTC2607/17/27, TCA6408A, PCA9571, MCP23008, MCP23017 and MXC6225XU from an I2C bus, following each device's register pointer from transfer to transfer.
+*** `sds1000dl::REQ-SDS-244` (status not available): The instrument shall name the frames of Futaba S.BUS (setting its UART's 100 kbaud even-parity inverted framing), the ARM ITM, TPIU and ETMv3 trace streams, Amulet LCD ASCII commands and PAN1321 AT commands from a UART line.
+*** `sds1000dl::REQ-SDS-247` (status not available): The instrument shall, on Auto and AUTO in BUS, choose a bus layer only when the bus's packets prove it.
+*** `sds1000dl::REQ-SDS-278` (status not available): The instrument shall show a decoded bus in the web page's BUS Visual view as what its data means, namely a MIDI keyboard with a piano roll, a DMX512 universe's levels, a PS/2 keyboard's keys and typed text or a mouse's moves and buttons, an LED strip's colours, an IR remote's buttons, a PWM line's duty with a servo's angle, an encoder's or stepper's position and speed, a caliper's reading, the DCF77 time, a UART's terminal, the USB PD offers, request and contract, Wiegand cards, CAN signals from a DBC file and a protocol layer's values, from each capture's decode, or gap-free from the scope's stream for the byte-wise buses.
+*** `sds1000dl::REQ-SDS-279` (status not available): The instrument shall play a decoded MIDI bus's notes in the web page, with each channel's program choosing the voice, channel 10 drums, volume, expression, sustain and pitch bend acting, the notes spaced as on the bus, a volume and an all-notes-off, and a note whose note-off a gap lost ending by itself.
+*** `sds1000dl::REQ-SDS-280` (status not available): The instrument shall serve a whole sampled record of both channels at a sample interval a page asks for and decode digital audio from it in the web page, namely S/PDIF, I2S or left-justified audio read off its word select and data with the bit clock recovered, or PDM from a microphone's clock and data, reporting each channel's rate, level, peak, clipping, DC and the bits its words use, drawing the waveforms and playing the audio looped.
+*** `sds1000dl::REQ-SDS-281` (status not available): The instrument shall offer on its own screen, as the BUS workspace's fourth view, the newest capture's decode drawn as what it carries, namely a MIDI keyboard with the capture's pushes and releases above their keys, a DMX512 universe's levels, an LED strip's colours, a PS/2 keyboard's key presses and releases, a reading for an IR remote, a caliper, a Wiegand reader, a PWM line, a DCF77 clock and an encoder or stepper, LIN's and CAN's frames by identifier, and a UART's text.
+** link LNK-FAM-004-SDS1000DL-SETTINGS (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-SETTINGS`: Keep the instrument's setup across power cycles, applying only valid values and falling back to defaults when a saved setup cannot be read.
+*** `sds1000dl::REQ-SDS-072` (status not available): The instrument shall normalize persisted instrument settings before applying hardware-facing values.
+*** `sds1000dl::REQ-SDS-089` (status not available): The instrument shall persist versioned setup snapshots and fall back to defaults when a snapshot cannot be loaded.
+*** `sds1000dl::REQ-SDS-090` (status not available): The instrument shall save changed settings after the settling interval and flush pending changes when the saver stops.
+** link LNK-FAM-004-SDS1000DL-SUPERVISED-OPERATION (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-SUPERVISED-OPERATION`: Start the one application the same way every time under the OTA agent, take the scope over from the factory firmware, keep the application healthy and recover it through the application slots, and hand the scope back to the factory firmware on request.
+*** `sds1000dl::REQ-SDS-003` (status not available): The instrument shall start one way only, under the OTA agent and with its embedded images, loading the general image, verifying the SRAM transport and starting the acquisition worker before any capture command.
+*** `sds1000dl::REQ-SDS-025` (status not available): The instrument shall gate initial health on coherent capture and refresh health on advancing engine progress.
+*** `sds1000dl::REQ-SDS-026` (status not available): The instrument shall service the hardware watchdog independently of application health.
+*** `sds1000dl::REQ-SDS-027` (status not available): The instrument shall gate ordinary factory takeover on an inherited GPMC descriptor and idle confirmation, with explicit forced-takeover and already-taken-over reclamation exceptions.
+*** `sds1000dl::REQ-SDS-028` (status not available): The instrument shall select application slots, classify supervised outcomes and apply the conditional recovery ladder.
+*** `sds1000dl::REQ-SDS-030` (status not available): The instrument shall launch the agent through the USB startup chain.
+*** `sds1000dl::REQ-SDS-086` (status not available): The instrument shall support retrying watchdog acquisition, reporting keepalive status and disarming the watchdog on a clean agent stop.
+*** `sds1000dl::REQ-SDS-088` (status not available): The instrument shall resolve agent identity, transport, storage paths and supervision settings using device defaults and environment overrides.
+*** `sds1000dl::REQ-SDS-103` (status not available): The instrument shall expose read-only factory-register access through the inherited GPMC descriptor.
+*** `sds1000dl::REQ-SDS-104` (status not available): The instrument shall serialize agent control flags to a JSON state file and report persistence failures.
+*** `sds1000dl::REQ-SDS-122` (status not available): The instrument shall initialize agent state and services and accept a stop notification.
+*** `sds1000dl::REQ-SDS-176` (status not available): The instrument shall use the USB anchor to select and respawn agent slots and apply its duration-based confirmation, intent and crash-loop recovery policy.
+** link LNK-FAM-004-SDS1000DL-FIRMWARE-UPDATE (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-FIRMWARE-UPDATE`: Install, update and roll back the application and the agent from a host, with every payload checked against its digest, and maintain the instrument remotely through the agent's commands, file transfer and logs.
+*** `sds1000dl::REQ-SDS-109` (status not available): The instrument shall provide host-side TCP and NATS command transports with structured device responses.
+*** `sds1000dl::REQ-SDS-110` (status not available): The instrument shall provide host-side file transfer and update initiation commands.
+*** `sds1000dl::REQ-SDS-111` (status not available): The instrument shall provide a host-side embedded NATS broker startup command.
+*** `sds1000dl::REQ-SDS-112` (status not available): The instrument shall provide host-side relay commands for external power-cycle recovery.
+*** `sds1000dl::REQ-SDS-113` (status not available): The instrument shall dispatch agent JSON commands and return structured success or error responses.
+*** `sds1000dl::REQ-SDS-114` (status not available): The instrument shall expose identity, status and optional register-probe results through agent diagnostics.
+*** `sds1000dl::REQ-SDS-121` (status not available): The instrument shall require a decoded confirmation flag before requesting reboot through the agent.
+*** `sds1000dl::REQ-SDS-123` (status not available): The instrument shall log agent events and deliver them to an optional registered callback.
+*** `sds1000dl::REQ-SDS-124` (status not available): The instrument shall dispatch supported agent command-line modes and reject unknown subcommands.
+*** `sds1000dl::REQ-SDS-174` (status not available): The instrument shall expose its application version, commit and build-time labels from link-time metadata.
+*** `sds1000dl::REQ-SDS-175` (status not available): The instrument shall provide a host command interface for device RPC, updates, discovery, observation, SCPI and external power operations.
+*** `sds1000dl::REQ-SDS-178` (status not available): The instrument shall expose OTA version, commit and build-time labels from link-time metadata.
+** link LNK-FAM-004-SDS1000DL-DIAGNOSTICS (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-DIAGNOSTICS`: Diagnose an SDS1000-family board from a USB stick: record the factory firmware and hardware, test the front end, memory, panel and processor, run this firmware's app, and leave one archive with the results.
+*** `sds1000dl::REQ-SDS-284` (status not available): The instrument shall, booted under the factory firmware from the diagnostics stick, record the board's kernel, devices, pin multiplexing, processes, factory firmware files, FPGA version register, the factory app's settings and its screen without writing anything but the stick.
+*** `sds1000dl::REQ-SDS-285` (status not available): The instrument shall, from the diagnostics stick whose MODE file says active, record the factory app's device syscalls while it steps the factory app through every V/div, coupling, offset, bandwidth limit, timebase, trigger and acquisition setting over SCPI, and then put the factory app's settings back.
+*** `sds1000dl::REQ-SDS-287` (status not available): The instrument shall, from the diagnostics stick in its auto mode, run the active stage only when the passive stage found an AM335x running the SDS1000 factory app on /dev/Gpmc, an FPGA register read through the inherited descriptor, a Siglent SDS1000-series identity and settings answered in the form the sweep restores, and say which check failed otherwise.
+*** `sds1000dl::REQ-SDS-288` (status not available): The instrument shall, from the diagnostics stick in its auto mode after the active stage, when the factory app took every step and runs on, the configuration port reads the configured fabric and the factory FPGA image is an EP4CE10's, stop the factory app, load the probe image without and with the weak pull-ups, and judge from the census of every FPGA ball which converter cores, channel front ends and clocks of the SDS1102CML+'s population are present, absent or partial; the probe image drives only the encode legs of pairs E3 and E4, the SDS1000DL+'s converters, and never the SRAM's balls.
+*** `sds1000dl::REQ-SDS-289` (status not available): The instrument shall, from the diagnostics stick's takeover stage, run this firmware's app on the board for a minute and a half as the agent runs it, and record its log, whether and when it reported health, and its status and screen.
+*** `sds1000dl::REQ-SDS-290` (status not available): The instrument shall, from the diagnostics stick's takeover stage with the probe image running, judge for each channel whether its gain DAC, range relay, AC coupling, GND relay bit, 20 MHz bandwidth limit and offset DAC act on its converters, and which FPGA ball its trigger comparator drives, using the 1 kHz probe compensation square on the probes.
+*** `sds1000dl::REQ-SDS-291` (status not available): The instrument shall, from the diagnostics stick's takeover stage, report the SRAM not fitted (the SDS1000DL+ has none), judge whether the front panel's key chain answers and its key interrupt reaches the processor, which FPGA balls the processor's gpio113 and eHRPWM outputs reach, and which of the SDS1102CML+'s processor devices are missing or extra, and light the panel LEDs one by one.
+*** `sds1000dl::REQ-SDS-292` (status not available): The instrument shall, when the diagnostics stick has finished, flush the stick and show DONE, or FAILED with the reason, on its screen.
 * *REQ-FAM-005*: The scope shall serve the core's web API.
 ** link LNK-FAM-005-CORE-WEB-UI (unchanged, *CLAIMED*: not yet reviewed) to `core::CAP-DSO-WEB-UI`: Operate and observe the instrument from a web browser and a phone on the network, with the same workspaces and settings as the front panel, and export calibrated waveforms.
 *** `core::REQ-DSO-023` (status not available): The instrument shall serve settings and binary frame data through the web endpoint and decode binary frame payloads for browser consumers.
@@ -3895,6 +5303,17 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds1000cml::REQ-SDS-024` (status not available): The instrument shall serve implemented SCPI commands and waveform transfers through VXI-11.
 ** link LNK-FAM-005-SDS800XHD-REMOTE (unchanged, *CLAIMED*: not yet reviewed) to `sds800xhd::CAP-HD-REMOTE`: Program the instrument remotely in this scope's SCPI dialect.
 *** `sds800xhd::REQ-HD-009` (status not available): The instrument shall serve its SCPI dialect over VXI-11, the raw socket on port 5025 and telnet on port 5024 through the core's SCPI engine.
+** link LNK-FAM-005-SDS1000DL-WEB-UI (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-WEB-UI`: Operate and observe the instrument from a web browser and a phone on the network, with the same workspaces and settings as the front panel, and export calibrated waveforms.
+*** `sds1000dl::REQ-SDS-023` (status not available): The instrument shall serve settings and binary frame data through the web endpoint and decode binary frame payloads for browser consumers.
+*** `sds1000dl::REQ-SDS-069` (status not available): The instrument shall encode supported calibrated waveform export formats.
+*** `sds1000dl::REQ-SDS-161` (status not available): The instrument shall expose its default web assets and API routes and provide a client epoch claim checked by frame requests.
+*** `sds1000dl::REQ-SDS-162` (status not available): The instrument shall dispatch web control requests to acquisition, analog, panel and analysis owners with the validation implemented by each route.
+*** `sds1000dl::REQ-SDS-202` (status not available): The instrument shall map record coordinates into browser viewports and support bounded zoom, pan, cursor and marker interactions.
+*** `sds1000dl::REQ-SDS-204` (status not available): The instrument shall maintain browser display state and operator controls for acquisition, triggering, scale, view selection and device autoset.
+*** `sds1000dl::REQ-SDS-219` (status not available): The instrument shall offer in its web app the same five workspaces with keyboard switching, a fixed instrument strip for run control, timebase, channels and trigger, and an all-settings view, replacing the single dock of cards.
+*** `sds1000dl::REQ-SDS-220` (status not available): The instrument shall serve a phone remote page that changes every setting through the sheet model without opening a sheet on the LCD, shows only control state, keeps a change history with undo, and keeps the phone awake where the browser allows.
+** link LNK-FAM-005-SDS1000DL-REMOTE-PROGRAMMING (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-REMOTE-PROGRAMMING`: Control the instrument and transfer waveforms from a host program with SCPI commands over VXI-11.
+*** `sds1000dl::REQ-SDS-024` (status not available): The instrument shall serve implemented SCPI commands and waveform transfers through VXI-11.
 * *REQ-FAM-006*: The scope shall draw its user interface with the core's design system.
 ** link LNK-FAM-006-CORE-FRONT-PANEL (unchanged, *CLAIMED*: not yet reviewed) to `core::CAP-DSO-FRONT-PANEL`: Operate the instrument from its own front panel and LCD: task workspaces, settings sheets, knob tools, indicators, the screen saver and screen images.
 *** `core::REQ-DSO-021` (status not available): The instrument shall render instrument data with bitmap text and scaled readout labels on an 800 by 480 RGB565 little-endian surface, export screen images, and present complete back buffers through the Linux framebuffer interface.
@@ -3930,6 +5349,16 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 ** link LNK-FAM-006-SDS800XHD-DISPLAY-PANEL (unchanged, *CLAIMED*: not yet reviewed) to `sds800xhd::CAP-HD-DISPLAY-PANEL`: Show the core's user interface over the PL-drawn waveform layer and operate the instrument from its front panel.
 *** `sds800xhd::REQ-HD-007` (status not available): The instrument shall configure the map engine to draw the waveforms and draw only the user interface into the framebuffer.
 *** `sds800xhd::REQ-HD-008` (status not available): The instrument shall read the key matrix, the encoders and the touch panel and drive the key LEDs and the beeper.
+** link LNK-FAM-006-SDS1000DL-FRONT-PANEL (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-FRONT-PANEL`: Operate the instrument from its own front panel and LCD: task workspaces, settings sheets, knob tools, indicators, the screen saver and screen images.
+*** `sds1000dl::REQ-SDS-021` (status not available): The instrument shall render instrument data with bitmap text and scaled readout labels on an 800 by 480 RGB565 little-endian surface, export screen images, and present complete back buffers through the Linux framebuffer interface.
+*** `sds1000dl::REQ-SDS-022` (status not available): The instrument shall expose panel actions only through capabilities supported by the selected fabric.
+*** `sds1000dl::REQ-SDS-135` (status not available): The instrument shall translate matrix edges and queued named actions into instrument commands, resynchronize knob state from authoritative snapshots and expose running, channel and mode indicators.
+*** `sds1000dl::REQ-SDS-136` (status not available): The instrument shall expose softkey menus, bounded control ladders, cursor and decode settings, and shared display state for rendering and setup restoration.
+*** `sds1000dl::REQ-SDS-168` (status not available): The instrument shall assemble display state from acquisition and UI owners and render panel and screenshot surfaces from that state.
+*** `sds1000dl::REQ-SDS-211` (status not available): The instrument shall switch between the SCOPE, BUS, SPECTRUM, MEASURE and COMPARE workspaces with F1-F5 while no settings sheet is open, show them as a pictogram rail at most 30 px wide at the right edge of the LCD with the active one highlighted, and show the active workspace's next view when its key is pressed again.
+*** `sds1000dl::REQ-SDS-212` (status not available): The instrument shall open a full-screen settings sheet on Menu On/Off or a menu key, with tabs that cover every setting and each row's options written out, pick the highlighted row's option with F1-F5, change tab with S/DIV, move rows with Adjust, close the sheet on the key of the open tab, and run actions only from labelled F-keys.
+*** `sds1000dl::REQ-SDS-213` (status not available): The instrument shall give Adjust and its push one job named on a tool line in each workspace, move the trigger position with Horizontal Position in every workspace until its push switches it to the workspace's second job named on the tool line (a second push, a workspace or view change or an opened sheet returning it to the trigger position, and the push centring the trigger where there is no second job), and keep the printed jobs of V/DIV, vertical Position, Level, S/DIV and their pushes (Variable, Zero, Zoom), with V/DIV and S/DIV turning the way their printed arcs show.
+*** `sds1000dl::REQ-SDS-221` (status not available): The instrument shall show only a small live scope drifting over a black LCD after no input has reached the panel for the Screen saver time, draw the LCD black and switch its backlight off after none has for the Screen off time, and let a key or knob on the scope that wakes the screen do nothing else.
 * *REQ-FAM-007*: The open-dso family shall keep vendor material out of every public repository.
 ** no requirement link
 * *REQ-FAM-008*: While the scope repository is unreviewed, the scope repository shall stay private.
@@ -4348,6 +5777,19 @@ The scope repository for the Siglent SDS1000CML+ (SDS1102CML+ and its same-board
 |Key |Value
 |Kind |Catalog System
 |Name |SDS1000CML+ firmware
+|Mentioned In |n/a
+|===
+[[REF_IDX-CATALOG_SYS_SDS1000DL]]
+[discrete]
+==== SYS-SDS1000DL
+
+The scope repository for the Siglent SDS1000DL+ (SDS1022DL+ to SDS1202DL+), the SDS1000CML+ board without acquisition SRAM; released as candidates, not yet run on a DL+; modelled by its own model (subsystem SUB-FAM-SDS1000DL).
+
+[cols="1,4",options="header"]
+|===
+|Key |Value
+|Kind |Catalog System
+|Name |SDS1000DL+ firmware
 |Mentioned In |n/a
 |===
 [[REF_IDX-CATALOG_SYS_SDS800XHD]]

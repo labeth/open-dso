@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 # The family model (model/) composes the published models of open-dso-core,
-# open-sds1000cml and open-sds800xhd. Until those models are published to a registry they resolve
+# open-sds1000cml, open-sds1000dl and open-sds800xhd. Until those models are published to a registry they resolve
 # from checkouts beside this repository, through the workspace file
 # scripts/workspace.sh writes (named by ENGMOD_WORK); with the replacements
 # active the lock is not compared (composition.lock_check_skipped, a warning).

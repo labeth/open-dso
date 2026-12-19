@@ -12,15 +12,19 @@ user interface, a web UI and phone remote, SCPI over VXI-11, A/B over-the-air up
 diagnostics stick. Its main branch runs on `open-dso-core` and is verified on
 a bench unit against the release's regression checklist.
 
-## SDS1000DL+ (`open-sds1000dl`) — release candidates, not yet run on a DL+
+## SDS1000DL+ (`open-sds1000dl`) — release candidate v0.0.1, not yet run on a DL+
 
 A port of the SDS1000CML+ firmware to the SDS1000DL+, whose board is the CML+ board with two of its
 five converters and no external SRAM. It has the CML+'s features except those that need the SRAM
 (the gap-free roll stream, the BUS stream view, SOUND, stacking), which it refuses with the reason,
 and adds a one-channel mode that samples one channel on all four converter cores. Its own FPGA images
 build reproducibly. It runs on the core and is tested on the SDS1000CML+ bench unit, whose board
-carries the same converters; it has not run on a DL+ yet. Release candidates are published as v0.x
-prereleases for owners of a DL+ to try, with the bring-up checks of its `specs/14-bring-up.md`.
+carries the same converters, and applies the unit's own calibration file (gain trims, trigger
+calibration, serial number); it has not run on a DL+ yet. The first release candidate,
+[v0.0.1](https://github.com/labeth/open-sds1000dl/releases/tag/v0.0.1), is a prerelease for owners of
+a DL+ to try, with the bring-up checks of its `specs/14-bring-up.md`; its release notes say what to
+check and how to report. Its model is held to the product tier and composed by the family model
+(subsystem `SUB-FAM-SDS1000DL`).
 
 ## SDS800X HD (`open-sds800xhd`) — verified in simulation only
 

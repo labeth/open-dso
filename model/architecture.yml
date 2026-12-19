@@ -48,6 +48,10 @@ architecture:
       name: SDS1000CML+ firmware
       dependency: sds1000cml
       publication: public
+    - id: SUB-FAM-SDS1000DL
+      name: SDS1000DL+ firmware
+      dependency: sds1000dl
+      publication: public
     - id: SUB-FAM-SDS800XHD
       name: SDS800X HD firmware
       dependency: sds800xhd
