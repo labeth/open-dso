@@ -12,6 +12,16 @@ user interface, a web UI and phone remote, SCPI over VXI-11, A/B over-the-air up
 diagnostics stick. Its main branch runs on `open-dso-core` and is verified on
 a bench unit against the release's regression checklist.
 
+## SDS1000DL+ (`open-sds1000dl`) — release candidates, not yet run on a DL+
+
+A port of the SDS1000CML+ firmware to the SDS1000DL+, whose board is the CML+ board with two of its
+five converters and no external SRAM. It has the CML+'s features except those that need the SRAM
+(the gap-free roll stream, the BUS stream view, SOUND, stacking), which it refuses with the reason,
+and adds a one-channel mode that samples one channel on all four converter cores. Its own FPGA images
+build reproducibly. It runs on the core and is tested on the SDS1000CML+ bench unit, whose board
+carries the same converters; it has not run on a DL+ yet. Release candidates are published as v0.x
+prereleases for owners of a DL+ to try, with the bring-up checks of its `specs/14-bring-up.md`.
+
 ## SDS800X HD (`open-sds800xhd`) — verified in simulation only
 
 The board layer implements the whole HAL and passes its simulator parity harness: trigger

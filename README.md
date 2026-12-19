@@ -35,6 +35,7 @@ The firmware runs in a browser tab against a simulated board with a signal gener
 inputs: the scope's front panel and screen, and its own web UI, as on the instrument.
 
 - [SDS1000CML+ demo](https://labeth.github.io/open-sds1000cml/)
+- [SDS1000DL+ demo](https://labeth.github.io/open-sds1000dl/)
 - [SDS800X HD demo](https://labeth.github.io/open-sds800xhd/)
 
 The simulation is the product's, not the hardware's: what the simulated board lacks (averaging,
@@ -44,8 +45,9 @@ roll, protocol and zone triggers, streams) is refused with its reason, as on a s
 
 | Repository | What it is | Stage | Visibility |
 |---|---|---|---|
-| [open-dso-core](https://github.com/labeth/open-dso-core) | The shared product: engine, HAL, renderer, web, SCPI, analysis, supervisor | used by the SDS1000CML+ and the SDS800X HD | public |
+| [open-dso-core](https://github.com/labeth/open-dso-core) | The shared product: engine, HAL, renderer, web, SCPI, analysis, supervisor | used by the SDS1000CML+, the SDS1000DL+ and the SDS800X HD | public |
 | [open-sds1000cml](https://github.com/labeth/open-sds1000cml) | Siglent SDS1000CML+ (SDS1102CML+ and its same-board variants) | released (v1.2.x); main runs on the core | public |
+| [open-sds1000dl](https://github.com/labeth/open-sds1000dl) | Siglent SDS1000DL+ (SDS1022DL+ to SDS1202DL+) | release candidates (v0.x); runs on an SDS1000CML+ bench unit, not yet on a DL+ | public |
 | [open-sds800xhd](https://github.com/labeth/open-sds800xhd) | Siglent SDS800X HD (SDS802X HD to SDS824X HD) | board layer complete; verified in simulation only, no unit yet | public |
 | [open-dho1000](https://github.com/labeth/open-dho1000) | Rigol DHO1000 | specifications; looking for someone with a unit to port it | public |
 
