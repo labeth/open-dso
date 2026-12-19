@@ -1409,6 +1409,10 @@ This chapter shows the system architecture across hardware and software: hardwar
 |Protocol decoders
 |`public`
 |`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::FU-DSO-DECODEDLINES`
+|Decoded stream lines
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
 |`core::FU-DSO-DESIGN`
 |Design system
 |`public`
@@ -1475,6 +1479,10 @@ This chapter shows the system architecture across hardware and software: hardwar
 |`github.com/labeth/open-dso-core/model@v0@v0.1.0`
 |`core::FU-DSO-SOUND`
 |Sound analysis
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::FU-DSO-STREAMVIEW`
+|Decoded stream controller
 |`public`
 |`github.com/labeth/open-dso-core/model@v0@v0.1.0`
 |`core::FU-DSO-STREAMWIRE`
@@ -1766,7 +1774,7 @@ This chapter shows the system architecture across hardware and software: hardwar
 |`public`
 |`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
 |`sds1000cml::FU-APP-ENGINE`
-|Acquisition and instrument policy
+|Acquisition board support
 |`public`
 |`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
 |`sds1000cml::FU-APP-FPGALOAD`
@@ -3161,15 +3169,15 @@ This chapter shows the system architecture across hardware and software: hardwar
 |`public`
 |`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
 |`sds1000cml::REQ-SDS-126`
-|Cross-frame uniformity telemetry
+|Legacy uniformity status compatibility
 |`public`
 |`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
 |`sds1000cml::REQ-SDS-127`
-|Engine diagnostics and tuning
+|Acquisition diagnostics and tuning
 |`public`
 |`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
 |`sds1000cml::REQ-SDS-128`
-|Engine capture recovery telemetry
+|Board capture and recovery telemetry
 |`public`
 |`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
 |`sds1000cml::REQ-SDS-129`
@@ -3691,7 +3699,7 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 ** link LNK-FAM-004-SDS1000CML-ACQUISITION (unchanged, *CLAIMED*: not yet reviewed) to `sds1000cml::CAP-SDS-ACQUISITION`: Acquire both channels through the acquisition FPGA at the requested timebase and acquisition mode, as a live stream or a finite pre- and post-trigger record held for recall, with every published frame carrying the metadata needed to interpret it and every lost or stale sample reported rather than hidden.
 *** `sds1000cml::REQ-SDS-002` (status not available): The instrument shall reuse boot GPMC and key descriptors without freshly opening or closing them.
 *** `sds1000cml::REQ-SDS-006` (status not available): The instrument shall park a panicked acquisition owner while preserving descriptors for supervisor recovery.
-*** `sds1000cml::REQ-SDS-007` (status not available): The instrument shall handoff captured frames using the preallocated three-slot arena.
+*** `sds1000cml::REQ-SDS-007` (status not available): The instrument shall publish frames through the shared acquisition loop and fan-out without mutating frames retained by consumers.
 *** `sds1000cml::REQ-SDS-008` (status not available): The instrument shall service control requests during bounded capture waits.
 *** `sds1000cml::REQ-SDS-009` (status not available): The instrument shall set the sample and mode metadata required to interpret each published frame.
 *** `sds1000cml::REQ-SDS-010` (status not available): The instrument shall select a capture and display plan for the requested timebase.
@@ -3715,9 +3723,9 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds1000cml::REQ-SDS-082` (status not available): The instrument shall serialize legacy SRAM control commands through the CS1 register protocol with acknowledgement and cancellable waits.
 *** `sds1000cml::REQ-SDS-083` (status not available): The instrument shall expose legacy SRAM acquisition state, record geometry, sample format, sample rate and data-fault metadata.
 *** `sds1000cml::REQ-SDS-084` (status not available): The instrument shall return ten logical ADC bytes after the legacy snapshot command completes.
-*** `sds1000cml::REQ-SDS-126` (status not available): The instrument shall report cross-frame sample dispersion for centred and fixed-position windows.
-*** `sds1000cml::REQ-SDS-127` (status not available): The instrument shall expose engine snapshots, acquisition and command history, owner-serviced diagnostics and device-clock tuning controls.
-*** `sds1000cml::REQ-SDS-128` (status not available): The instrument shall count dead and degraded captures, periodically reprogram the legacy capture engine and report wedge or stuck-suspect state under the implemented evidence conditions.
+*** `sds1000cml::REQ-SDS-126` (status not available): The instrument shall retain the existing cross-frame uniformity fields in its status document with neutral values when the active acquisition loop does not calculate them.
+*** `sds1000cml::REQ-SDS-127` (status not available): The instrument shall expose shared-loop snapshots, bounded web command history, board diagnostics and the board's tuning document through the existing API.
+*** `sds1000cml::REQ-SDS-128` (status not available): The instrument shall report board acquisition and read-error counters, converter health and recovery findings through diagnostics while retaining the existing status schema.
 *** `sds1000cml::REQ-SDS-129` (status not available): The instrument shall encode inherited-descriptor register transactions, guard normal writes and expose checked pop operations that report transfer failures.
 *** `sds1000cml::REQ-SDS-131` (status not available): The instrument shall validate supported CS1 read-timing candidates, compare repeated candidate and baseline drains and attempt restoration of the starting timing between sweep steps.
 *** `sds1000cml::REQ-SDS-133` (status not available): The instrument shall expose chip-select configuration decoding and explicitly requested read-only mapped region samples.
