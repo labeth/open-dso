@@ -9,7 +9,7 @@
 |---|---|---|
 | Product | `open-dso-core` | engine (owner loop, publish gate, pacing, history), instrument state, UI model, renderer, web server and client, SCPI engine, decode, analysis, measurement, sound, super-resolution, design system, supervisor, diagnostics framework, test environment |
 | HAL | `open-dso-core/hal` | the interfaces a board implements, and the frame type (`sample`) and profile schema (`profile`) they exchange |
-| Board | `open-<model>` | the HAL implementation, specifications, `profile.yaml`, FPGA images, SCPI dialect table, installer or stick, simulator device model |
+| Board | `open-<model>` (and shared board layers such as `open-sds1000-board`) | the HAL implementation, specifications, `profile.yaml`, FPGA images, SCPI dialect table, installer or stick, simulator device model |
 
 Code stays per scope only when a written reason says it must. When in doubt it goes to the core
 behind an interface.
@@ -49,7 +49,8 @@ The rules that make one engine fit very different hardware:
 Each scope repository has two Go modules:
 
 - `app/` — the scope application: one device `main` that builds its board and hands it to the
-  core. It depends only on the Go standard library and `open-dso-core`.
+  core. It depends only on the Go standard library, `open-dso-core`, and any shared board layer
+  (such as `open-sds1000-board` for the SDS1000CML+ and SDS1000DL+).
 - `ota/` — the update agent: the core's supervisor module with the board's takeover, watchdog or
   health check, and its stick or installer.
 

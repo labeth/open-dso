@@ -46,8 +46,9 @@ roll, protocol and zone triggers, streams) is refused with its reason, as on a s
 | Repository | What it is | Stage | Visibility |
 |---|---|---|---|
 | [open-dso-core](https://github.com/labeth/open-dso-core) | The shared product: engine, HAL, renderer, web, SCPI, analysis, supervisor | used by the SDS1000CML+, the SDS1000DL+ and the SDS800X HD | public |
-| [open-sds1000cml](https://github.com/labeth/open-sds1000cml) | Siglent SDS1000CML+ (SDS1102CML+ and its same-board variants) | released (v1.2.x); main runs on the core | public |
-| [open-sds1000dl](https://github.com/labeth/open-sds1000dl) | Siglent SDS1000DL+ (SDS1022DL+ to SDS1202DL+) | release candidate [v0.0.1](https://github.com/labeth/open-sds1000dl/releases/tag/v0.0.1) for testers; runs on an SDS1000CML+ bench unit, not yet on a DL+ | public |
+| [open-sds1000-board](https://github.com/labeth/open-sds1000-board) | The board layer shared by the SDS1000CML+ and SDS1000DL+: analog front end, calibration, user calibration | used by the SDS1000CML+ and the SDS1000DL+ | public |
+| [open-sds1000cml](https://github.com/labeth/open-sds1000cml) | Siglent SDS1000CML+ (SDS1102CML+ and its same-board variants) | [released](https://github.com/labeth/open-sds1000cml/releases/latest); verified on a real SDS1102CML+; builds on `open-dso-core` and `open-sds1000-board` | public |
+| [open-sds1000dl](https://github.com/labeth/open-sds1000dl) | Siglent SDS1000DL+ (SDS1022DL+ to SDS1202DL+) | [prereleases](https://github.com/labeth/open-sds1000dl/releases) for testers; an early prerelease has run on one real DL+, newest prereleases run in the simulator only; more testers with a DL+ wanted | public |
 | [open-sds800xhd](https://github.com/labeth/open-sds800xhd) | Siglent SDS800X HD (SDS802X HD to SDS824X HD) | board layer complete; verified in simulation only, no unit yet | public |
 | [open-dho1000](https://github.com/labeth/open-dho1000) | Rigol DHO1000 | specifications; looking for someone with a unit to port it | public |
 

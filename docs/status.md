@@ -5,26 +5,30 @@
 
 ## SDS1000CML+ (`open-sds1000cml`)
 
-Released firmware for the Siglent SDS1102CML+: acquisition up to the hardware's rates with its own
-FPGA images, 52 protocol decoders with hardware protocol triggers, eye and jitter analysis, mask
-testing, Bode plots, spectrum and spectrogram, sound analysis, super-resolution stacking, an LCD
-user interface, a web UI and phone remote, SCPI over VXI-11, A/B over-the-air updates and a
-diagnostics stick. Its main branch runs on `open-dso-core` and is verified on
-a bench unit against the release's regression checklist.
+[Released firmware](https://github.com/labeth/open-sds1000cml/releases/latest) for the Siglent
+SDS1102CML+, built on `open-dso-core` and `open-sds1000-board` and verified on a real SDS1102CML+.
+One channel alone samples at 1 GS/s (500 MS/s per channel with both), with its own FPGA images,
+52 protocol decoders with hardware protocol triggers, eye and jitter analysis, mask testing, Bode
+plots, spectrum and spectrogram, sound analysis, super-resolution stacking, SCPI over VXI-11, A/B
+over-the-air updates and a diagnostics stick. The current major version has a reworked user
+interface on the scope's screen (five workspaces: Scope, Bus, Spectrum, Measure, Compare), in the
+web page and on a phone remote; the look can be chosen from 5 colour schemes, 4 modes (night, day,
+high contrast, dark room) and 5 typefaces. User calibration covers zero, gain, offset and the
+measured frequency response of the user's own probe.
 
-## SDS1000DL+ (`open-sds1000dl`) — release candidate v0.0.1, not yet run on a DL+
+## SDS1000DL+ (`open-sds1000dl`) — prereleases for testers
 
 A port of the SDS1000CML+ firmware to the SDS1000DL+, whose board is the CML+ board with two of its
-five converters and no external SRAM. It has the CML+'s features except those that need the SRAM
-(the gap-free roll stream, the BUS stream view, SOUND, stacking), which it refuses with the reason,
-and adds a one-channel mode that samples one channel on all four converter cores. Its own FPGA images
-build reproducibly. It runs on the core and is tested on the SDS1000CML+ bench unit, whose board
-carries the same converters, and applies the unit's own calibration file (gain trims, trigger
-calibration, serial number); it has not run on a DL+ yet. The first release candidate,
-[v0.0.1](https://github.com/labeth/open-sds1000dl/releases/tag/v0.0.1), is a prerelease for owners of
-a DL+ to try, with the bring-up checks of its `specs/14-bring-up.md`; its release notes say what to
-check and how to report. Its model is held to the product tier and composed by the family model
-(subsystem `SUB-FAM-SDS1000DL`).
+five converters and no external SRAM. It builds on `open-dso-core` and `open-sds1000-board`, has the
+CML+'s features except those that need the SRAM (the gap-free roll stream, the BUS stream view,
+SOUND, stacking), which it refuses with the reason, and has a one-channel mode that samples one
+channel on all four converter cores. Its own FPGA images build reproducibly, and it applies the
+unit's own calibration file (gain trims, trigger calibration, serial number). An early prerelease
+has run on one real DL+: it started, showed the screen, took the keys and captured. The newest
+[prereleases](https://github.com/labeth/open-sds1000dl/releases) carry the same reworked interface
+and have been run in the simulator only; more testers with a DL+ are wanted, with the bring-up
+checks of its `specs/14-bring-up.md` (the release notes say what to check and how to report). Its
+model is held to the product tier and composed by the family model (subsystem `SUB-FAM-SDS1000DL`).
 
 ## SDS800X HD (`open-sds800xhd`) — verified in simulation only
 
@@ -35,7 +39,7 @@ the frequency counter, census, installer and A/B slots. It runs the core's engin
 state and SCPI engine. No unit has been on a bench yet: everything above is verified in simulation
 only, and the arrival plan stages first contact. Its model is held to the product tier and composed
 by the family model (subsystem `SUB-FAM-SDS800XHD`).
-Its parity with the SDS1000CML+ 1.2 regression checklist, row by row with results and the ranked gaps, is
+Its parity with the SDS1000CML+ regression checklist, row by row with results and the ranked gaps, is
 in [`docs/parity.md`](https://github.com/labeth/open-sds800xhd/blob/main/docs/parity.md) of that repository.
 
 ## DHO1000 (`open-dho1000`) — specifications

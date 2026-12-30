@@ -198,7 +198,8 @@
       <li>A web UI with the same workspaces as the scope, and a phone remote</li>
       <li>SCPI over VXI-11 on the network</li>
       <li>Two install slots with A/B updates; on the SDS1000CML+ nothing is flashed, and a power cycle brings back the factory firmware</li>
-      <li>On the SDS1000CML+: 500 MS/s on both channels into 1 M-sample records, super-resolution, and a gap-free stream buffered in the scope's SRAM</li>
+      <li>On the SDS1000CML+: 1 GS/s on one channel (500 MS/s per channel with both) into 1 M-sample records, super-resolution, and a gap-free stream buffered in the scope's SRAM</li>
+      <li>On the SDS1000CML+: user calibration for zero, gain, offset and the measured frequency response of the user's own probe, and 5 colour schemes, 4 modes (night, day, high contrast, dark room) and 5 typefaces</li>
     </ul>
   </div>
 </section>
@@ -281,20 +282,34 @@
         <div class="links"><a href="https://github.com/labeth/open-dso-core">Repository</a></div>
       </article>
       <article class="card">
+        <h3>open-sds1000-board</h3>
+        <p class="model">Shared SDS1000 board layer</p>
+        <span class="status core">used by the SDS1000CML+ and SDS1000DL+</span>
+        <p>The board layer shared by the SDS1000CML+ and SDS1000DL+: analog front end, calibration and
+          user calibration.</p>
+        <div class="links"><a href="https://github.com/labeth/open-sds1000-board">Repository</a></div>
+      </article>
+      <article class="card">
         <h3>open-sds1000cml</h3>
         <p class="model">Siglent SDS1000CML+</p>
-        <span class="status hw">released, v1.2.2, runs on the unit</span>
-        <p>Developed on the SDS1102CML+. Its own FPGA images, 52 protocol triggers, the full feature set
-          above. Its main branch runs on the core, and each step of the move is checked on a bench unit.</p>
-        <div class="links"><a href="https://labeth.github.io/open-sds1000cml/">Demo</a><a href="https://github.com/labeth/open-sds1000cml">Repository</a><a href="https://github.com/labeth/open-sds1000cml/releases">Releases</a></div>
+        <span class="status hw">released, verified on a real SDS1102CML+</span>
+        <p>Builds on <code>open-dso-core</code> and <code>open-sds1000-board</code>. The current major
+          version has a reworked UI on the screen (Scope, Bus, Spectrum, Measure, Compare), web page and
+          phone remote, 1 GS/s on one channel (500 MS/s per channel with both), user calibration (zero,
+          gain, offset and measured probe frequency response), and 5 colour schemes, 4 modes (night, day,
+          high contrast, dark room) and 5 typefaces.</p>
+        <div class="links"><a href="https://labeth.github.io/open-sds1000cml/">Demo</a><a href="https://github.com/labeth/open-sds1000cml">Repository</a><a href="https://github.com/labeth/open-sds1000cml/releases/latest">Latest release</a></div>
       </article>
       <article class="card">
         <h3>open-sds1000dl</h3>
         <p class="model">Siglent SDS1000DL+</p>
-        <span class="status">release candidate v0.0.1, not yet run on a DL+</span>
-        <p>SDS1022DL+ to SDS1202DL+: the CML+ board with two converters and no external SRAM. The CML+'s
-          features except those that need the SRAM, tested on the CML+ bench unit. Owners of a DL+ wanted.</p>
-        <div class="links"><a href="https://labeth.github.io/open-sds1000dl/">Demo</a><a href="https://github.com/labeth/open-sds1000dl">Repository</a><a href="https://github.com/labeth/open-sds1000dl/releases/tag/v0.0.1">Release v0.0.1</a></div>
+        <span class="status">prereleases for testers</span>
+        <p>SDS1022DL+ to SDS1202DL+: the CML+ board with two converters and no external SRAM, built on
+          <code>open-dso-core</code> and <code>open-sds1000-board</code>. An early prerelease has run on
+          one real DL+ (it started, showed the screen, took the keys and captured); the newest prereleases
+          carry the same reworked interface and have been run in the simulator only. More testers with a
+          DL+ are wanted.</p>
+        <div class="links"><a href="https://labeth.github.io/open-sds1000dl/">Demo</a><a href="https://github.com/labeth/open-sds1000dl">Repository</a><a href="https://github.com/labeth/open-sds1000dl/releases">Releases</a></div>
       </article>
       <article class="card">
         <h3>open-sds800xhd</h3>
@@ -456,7 +471,9 @@
     <nav aria-label="Repositories">
       <a href="https://github.com/labeth/open-dso">open-dso</a>
       <a href="https://github.com/labeth/open-dso-core">open-dso-core</a>
+      <a href="https://github.com/labeth/open-sds1000-board">open-sds1000-board</a>
       <a href="https://github.com/labeth/open-sds1000cml">open-sds1000cml</a>
+      <a href="https://github.com/labeth/open-sds1000dl">open-sds1000dl</a>
       <a href="https://github.com/labeth/open-sds800xhd">open-sds800xhd</a>
       <a href="docs.html">Docs</a>
     </nav>
