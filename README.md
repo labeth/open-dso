@@ -77,7 +77,8 @@ system of systems. It is a publishable CUE module, `github.com/labeth/open-dso/m
 What it covers:
 
 - **Subsystems.** It composes the published models of the public repositories: `open-dso-core`
-  (dependency `core`, subsystem `SUB-FAM-CORE`), `open-sds1000cml` (dependency `sds1000cml`,
+  (dependency `core`, subsystem `SUB-FAM-CORE`), `open-sds1000-board` (dependency `board`,
+  subsystem `SUB-FAM-SDS1000-BOARD`), `open-sds1000cml` (dependency `sds1000cml`,
   subsystem `SUB-FAM-SDS1000CML`), `open-sds1000dl` (dependency `sds1000dl`, subsystem
   `SUB-FAM-SDS1000DL`) and `open-sds800xhd` (dependency `sds800xhd`, subsystem
   `SUB-FAM-SDS800XHD`). Their own models hold their requirements, architecture and
@@ -116,8 +117,8 @@ for t in engdoc engtrace engview; do
   go install github.com/labeth/engineering-model-go/cmd/$t@v0.10.0
 done
 # the composed repositories beside this one (existing checkouts are used as they are;
-# missing ones are cloned: open-dso-core at main, open-sds1000cml at main,
-# open-sds1000dl at main, open-sds800xhd at main)
+# missing ones are cloned: open-dso-core at main, open-sds1000-board at main,
+# open-sds1000cml at main, open-sds1000dl at main, open-sds800xhd at main)
 eval "$(scripts/workspace.sh ..)"
 scripts/generate.sh
 ```

@@ -5,9 +5,10 @@ module:
   modelId: open-dso
   title: open-dso family engineering model
   introduction: 'The open oscilloscope firmware family as a system of systems: the shared core, which is the product,
-    and one board-support package per scope. The model composes the public models (open-dso-core, the SDS1000CML+, the SDS1000DL+ and the SDS800X HD)
-    and states the rules every scope keeps: one product family, one shared core, the same feature level, the same
-    web API and look, and no vendor material in any public repository.'
+    and one board-support package per scope. The model composes the public models (open-dso-core, open-sds1000-board,
+    the SDS1000CML+, the SDS1000DL+ and the SDS800X HD) and states the rules every scope keeps: one product family,
+    one shared core, the same feature level, the same web API and look, and no vendor material in any public
+    repository.'
   kind: system
 documents:
   catalog: catalog.yml
@@ -22,6 +23,11 @@ documents:
 dependencies:
 - alias: core
   path: github.com/labeth/open-dso-core/model@v0
+  version: v0.1.0
+  publications:
+  - public
+- alias: board
+  path: github.com/labeth/open-sds1000-board/model@v0
   version: v0.1.0
   publications:
   - public

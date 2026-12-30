@@ -44,6 +44,10 @@ architecture:
       name: open-dso-core
       dependency: core
       publication: public
+    - id: SUB-FAM-SDS1000-BOARD
+      name: open-sds1000-board
+      dependency: board
+      publication: public
     - id: SUB-FAM-SDS1000CML
       name: SDS1000CML+ firmware
       dependency: sds1000cml

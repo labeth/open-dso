@@ -13,7 +13,7 @@
 
 == Introduction
 
-The open oscilloscope firmware family as a system of systems: the <<REF_IDX-CATALOG_SYS_CORE,shared core>>, which is the product, and one <<REF_IDX-CATALOG_TERM_BSP,board-support package>> per <<REF_IDX-CATALOG_SYS_SCOPE,scope>>. The <<REF_IDX-ENGMODEL_TERM_MODEL,model>> composes the public models (<<REF_IDX-CATALOG_OPEN_DSO_CORE,open-dso-core>>, the SDS1000CML+, the SDS1000DL+ and the SDS800X HD) and <<REF_IDX-ENGMODEL_TERM_STATE,states>> the rules every <<REF_IDX-CATALOG_SYS_SCOPE,scope>> keeps: one product family, one <<REF_IDX-CATALOG_SYS_CORE,shared core>>, the same <<REF_IDX-CATALOG_TERM_FEATURE_LEVEL,feature level>>, the same <<REF_IDX-CATALOG_TERM_WEB_API,web API>> and look, and no <<REF_IDX-CATALOG_TERM_VENDOR_MATERIAL,vendor material>> in any public repository.
+The open oscilloscope firmware family as a system of systems: the <<REF_IDX-CATALOG_SYS_CORE,shared core>>, which is the product, and one <<REF_IDX-CATALOG_TERM_BSP,board-support package>> per <<REF_IDX-CATALOG_SYS_SCOPE,scope>>. The <<REF_IDX-ENGMODEL_TERM_MODEL,model>> composes the public models (<<REF_IDX-CATALOG_OPEN_DSO_CORE,open-dso-core>>, open-sds1000-board, the SDS1000CML+, the SDS1000DL+ and the SDS800X HD) and <<REF_IDX-ENGMODEL_TERM_STATE,states>> the rules every <<REF_IDX-CATALOG_SYS_SCOPE,scope>> keeps: one product family, one <<REF_IDX-CATALOG_SYS_CORE,shared core>>, the same <<REF_IDX-CATALOG_TERM_FEATURE_LEVEL,feature level>>, the same <<REF_IDX-CATALOG_TERM_WEB_API,web API>> and look, and no <<REF_IDX-CATALOG_TERM_VENDOR_MATERIAL,vendor material>> in any public repository.
 
 === Scope and Assumptions
 
@@ -1232,6 +1232,9 @@ This chapter shows the system architecture across hardware and software: hardwar
 |SUB-FAM-CORE
 |open-dso-core
 |`core::public`
+|SUB-FAM-SDS1000-BOARD
+|open-sds1000-board
+|`board::public`
 |SUB-FAM-SDS1000CML
 |SDS1000CML+ firmware
 |`sds1000cml::public`
@@ -1248,6 +1251,11 @@ This chapter shows the system architecture across hardware and software: hardwar
 [cols="2,2,3,2,2",options="header"]
 |===
 |Alias |Publication |Module |Version |Source model
+|`board`
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0`
+|`v0.1.0`
+|`sds1000-board`
 |`core`
 |`public`
 |`github.com/labeth/open-dso-core/model@v0`
@@ -1275,6 +1283,50 @@ This chapter shows the system architecture across hardware and software: hardwar
 [cols="3,3,2,2",options="header"]
 |===
 |Qualified ID |Name |Publication |Source
+|`board::CAP-BRD-CALIBRATION`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::CAP-BRD-DISPLAY`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::CAP-BRD-FRONT-END`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::CAP-BRD-REGISTERS`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::CAP-BRD-SETTINGS`
+|capability
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::FG-BRD`
+|SDS1000 board library
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::FU-BRD-ANALOG`
+|Analog front-end control
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::FU-BRD-CAL`
+|Calibration decoder
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::FU-BRD-IFACE`
+|FPGA register interface
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::FU-BRD-LCD`
+|LCD rendering
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::FU-BRD-SETTINGS`
+|Settings file
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
 |`core::ACT-HOST`
 |Remote instrument client
 |`public`
@@ -1433,6 +1485,10 @@ This chapter shows the system architecture across hardware and software: hardwar
 |`github.com/labeth/open-dso-core/model@v0@v0.1.0`
 |`core::FU-DSO-ENGINE`
 |Core engine
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::FU-DSO-FAULTS`
+|Fault keeper
 |`public`
 |`github.com/labeth/open-dso-core/model@v0@v0.1.0`
 |`core::FU-DSO-FRAMECALC`
@@ -1779,24 +1835,12 @@ This chapter shows the system architecture across hardware and software: hardwar
 |GPMC and coherent DMA
 |`public`
 |`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
-|`sds1000cml::FU-APP-CAL`
-|Calibration decoder
-|`public`
-|`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
 |`sds1000cml::FU-APP-ENGINE`
 |Acquisition board support
 |`public`
 |`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
 |`sds1000cml::FU-APP-FPGALOAD`
 |Volatile fabric loader
-|`public`
-|`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
-|`sds1000cml::FU-APP-IFACE`
-|App Iface
-|`public`
-|`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
-|`sds1000cml::FU-APP-LCD`
-|LCD rendering
 |`public`
 |`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
 |`sds1000cml::FU-APP-PANEL`
@@ -2291,24 +2335,12 @@ This chapter shows the system architecture across hardware and software: hardwar
 |GPMC and coherent DMA
 |`public`
 |`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
-|`sds1000dl::FU-APP-CAL`
-|Calibration decoder
-|`public`
-|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
 |`sds1000dl::FU-APP-ENGINE`
 |Acquisition board support
 |`public`
 |`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
 |`sds1000dl::FU-APP-FPGALOAD`
 |Volatile fabric loader
-|`public`
-|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
-|`sds1000dl::FU-APP-IFACE`
-|App Iface
-|`public`
-|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
-|`sds1000dl::FU-APP-LCD`
-|LCD rendering
 |`public`
 |`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
 |`sds1000dl::FU-APP-PANEL`
@@ -2642,6 +2674,66 @@ This chapter shows the system architecture across hardware and software: hardwar
 [cols="3,3,2,2",options="header"]
 |===
 |Qualified ID |Name |Publication |Source
+|`board::REQ-BRD-001`
+|Absolute analog state
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::REQ-BRD-002`
+|Calibration
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::REQ-BRD-003`
+|LCD display
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::REQ-BRD-004`
+|Settings validation
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::REQ-BRD-005`
+|Settings snapshot persistence
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::REQ-BRD-006`
+|Calibration DC diagnostic
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::REQ-BRD-007`
+|Calibrated offset conversion
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::REQ-BRD-008`
+|Software display coupling
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::REQ-BRD-009`
+|Probe display multiplier
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::REQ-BRD-010`
+|Trigger calibration selection
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::REQ-BRD-011`
+|GPMC register and checked-pop access
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::REQ-BRD-012`
+|LCD task workspaces
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::REQ-BRD-013`
+|Screen saver
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::REQ-BRD-014`
+|One-channel converter routing
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
+|`board::REQ-BRD-015`
+|User calibration over the factory calibration
+|`public`
+|`github.com/labeth/open-sds1000-board/model@v0@v0.1.0`
 |`core::REQ-DSO-001`
 |Single bus owner
 |`public`
@@ -2876,6 +2968,10 @@ This chapter shows the system architecture across hardware and software: hardwar
 |`github.com/labeth/open-dso-core/model@v0@v0.1.0`
 |`core::REQ-DSO-110`
 |Host file transfer and update initiation
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-1101`
+|Faults are kept
 |`public`
 |`github.com/labeth/open-dso-core/model@v0@v0.1.0`
 |`core::REQ-DSO-111`
@@ -3370,8 +3466,192 @@ This chapter shows the system architecture across hardware and software: hardwar
 |Browser demonstration aligned with the scope
 |`public`
 |`github.com/labeth/open-dso-core/model@v0@v0.1.0`
-|`core::REQ-DSO-299`
-|Touch-first layout on a touch screen without F-keys
+|`core::REQ-DSO-300`
+|A channel switched off
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-301`
+|One pending action per control
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-302`
+|No automatic replay of writes
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-303`
+|Stale picture on disconnect
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-304`
+|Acquisition state apart from the action
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-305`
+|Frozen is not Stopped
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-306`
+|Confirmation before replacing stored data
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-307`
+|Setup slots
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-308`
+|Web layout with the tall plot
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-309`
+|Panel layout with the F-key rail and labelled knob jobs
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-310`
+|View zoom sends no acquisition change
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-311`
+|Honest readings
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-312`
+|Statistics population
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-313`
+|Choices follow the connected scope
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-314`
+|Export names its frame and extent
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-315`
+|Autoset named apart from Auto trigger mode
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-316`
+|A packet selection holds the page without Stop
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-317`
+|Keyboard focus on the web page
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-318`
+|Channel controls change their own channel
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-319`
+|Cursors keep their signal coordinates
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-320`
+|A picked spectral peak follows its frequency
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-321`
+|The non-touch LCD gives the plot the screen
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-322`
+|Selectable colour scheme, mode and colour-blind traces
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-323`
+|A skin changes colours only
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-324`
+|Selectable typeface
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-331`
+|The picture agrees with itself
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-332`
+|Readings erase no trace
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-333`
+|The head and the foot hold their places and say everything
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-334`
+|One job a colour, and dimmed text that can be read
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-401`
+|Touch layout: head, plot, dock and one drawer
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-402`
+|The drawer stands beside the plot
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-403`
+|One value for one thing
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-404`
+|The memory strip shows the window of the plot
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-405`
+|Which gestures may change a setting
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-406`
+|Three contacts cancel a gesture
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-407`
+|Every change can be undone
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-408`
+|Knob marks
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-409`
+|Contrast and colour distance floors of the touch layout
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-410`
+|A reading keeps its size and place
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-411`
+|No filled backing on the plot
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-412`
+|Every function has a place in the touch layout
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-413`
+|A chosen packet is one selection
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-414`
+|Measurement table without a limit on rows
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-415`
+|Bounded stream decode
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-416`
+|The touch picture leaves no garbage
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-417`
+|Notices have one place and one end
+|`public`
+|`github.com/labeth/open-dso-core/model@v0@v0.1.0`
+|`core::REQ-DSO-418`
+|Web view of a touch scope
 |`public`
 |`github.com/labeth/open-dso-core/model@v0@v0.1.0`
 |`sds1000cml::REQ-SDS-001`
@@ -3691,7 +3971,7 @@ This chapter shows the system architecture across hardware and software: hardwar
 |`public`
 |`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
 |`sds1000cml::REQ-SDS-126`
-|Legacy uniformity status compatibility
+|Cross-frame uniformity in the status
 |`public`
 |`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
 |`sds1000cml::REQ-SDS-127`
@@ -4070,6 +4350,18 @@ This chapter shows the system architecture across hardware and software: hardwar
 |Diagnostics DONE screen
 |`public`
 |`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
+|`sds1000cml::REQ-SDS-293`
+|One-channel 1 GS/s mode
+|`public`
+|`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
+|`sds1000cml::REQ-SDS-294`
+|User calibration
+|`public`
+|`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
+|`sds1000cml::REQ-SDS-295`
+|Probe-compensation square
+|`public`
+|`github.com/labeth/open-sds1000cml/model@v0@v0.2.0`
 |`sds1000dl::REQ-SDS-001`
 |Single bus owner
 |`public`
@@ -4387,7 +4679,7 @@ This chapter shows the system architecture across hardware and software: hardwar
 |`public`
 |`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
 |`sds1000dl::REQ-SDS-126`
-|Legacy uniformity status compatibility
+|Cross-frame uniformity in the status
 |`public`
 |`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
 |`sds1000dl::REQ-SDS-127`
@@ -4770,6 +5062,14 @@ This chapter shows the system architecture across hardware and software: hardwar
 |One-channel 500 MS/s mode
 |`public`
 |`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-294`
+|User calibration
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
+|`sds1000dl::REQ-SDS-295`
+|Probe-compensation square
+|`public`
+|`github.com/labeth/open-sds1000dl/model@v0@v0.2.0`
 |`sds800xhd::REQ-HD-001`
 |Launch and takeover
 |`public`
@@ -4832,6 +5132,26 @@ This chapter shows the system architecture across hardware and software: hardwar
 |`github.com/labeth/open-sds800xhd/model@v0@v0.1.0`
 |`sds800xhd::REQ-HD-016`
 |Never brick
+|`public`
+|`github.com/labeth/open-sds800xhd/model@v0@v0.1.0`
+|`sds800xhd::REQ-HD-017`
+|Ten divisions in 804 columns
+|`public`
+|`github.com/labeth/open-sds800xhd/model@v0@v0.1.0`
+|`sds800xhd::REQ-HD-018`
+|Plane and picture change together
+|`public`
+|`github.com/labeth/open-sds800xhd/model@v0@v0.1.0`
+|`sds800xhd::REQ-HD-019`
+|Touch contacts are complete
+|`public`
+|`github.com/labeth/open-sds800xhd/model@v0@v0.1.0`
+|`sds800xhd::REQ-HD-020`
+|Unit check program
+|`public`
+|`github.com/labeth/open-sds800xhd/model@v0@v0.1.0`
+|`sds800xhd::REQ-HD-021`
+|Trigger holdoff limit
 |`public`
 |`github.com/labeth/open-sds800xhd/model@v0@v0.1.0`
 |===
@@ -4982,7 +5302,7 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds1000cml::REQ-SDS-082` (status not available): The instrument shall serialize legacy SRAM control commands through the CS1 register protocol with acknowledgement and cancellable waits.
 *** `sds1000cml::REQ-SDS-083` (status not available): The instrument shall expose legacy SRAM acquisition state, record geometry, sample format, sample rate and data-fault metadata.
 *** `sds1000cml::REQ-SDS-084` (status not available): The instrument shall return ten logical ADC bytes after the legacy snapshot command completes.
-*** `sds1000cml::REQ-SDS-126` (status not available): The instrument shall retain the existing cross-frame uniformity fields in its status document with neutral values when the active acquisition loop does not calculate them.
+*** `sds1000cml::REQ-SDS-126` (status not available): The instrument shall serve the cross-frame uniformity fields in its status document with neutral values when the active acquisition loop does not calculate them.
 *** `sds1000cml::REQ-SDS-127` (status not available): The instrument shall expose shared-loop snapshots, bounded web command history, board diagnostics and the board's tuning document through the existing API.
 *** `sds1000cml::REQ-SDS-128` (status not available): The instrument shall report board acquisition and read-error counters, converter health and recovery findings through diagnostics while retaining the existing status schema.
 *** `sds1000cml::REQ-SDS-129` (status not available): The instrument shall encode inherited-descriptor register transactions, guard normal writes and expose checked pop operations that report transfer failures.
@@ -4994,6 +5314,8 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds1000cml::REQ-SDS-189` (status not available): The instrument shall emit the high and low values on successive output clock edges and provide complementary differential outputs where a DDR pair is used.
 *** `sds1000cml::REQ-SDS-190` (status not available): The instrument shall register input lanes through two stages, accumulate observed high and low activity until gate reset, and saturate transition counts within each configured monitoring window.
 *** `sds1000cml::REQ-SDS-231` (status not available): The instrument shall, after every configuration of the acquisition FPGA (at start and after every image load), restart the converters' encode clocks and check that every converter core converts, check again every minute while acquiring and on a full-rate record with a held core, bring cores that hold one code under a moving input back by restarting the encode clocks and then by loading the image again, and show a notice and a status flag naming the converters that stay stuck.
+*** `sds1000cml::REQ-SDS-293` (status not available): The instrument shall sample a lone real-time channel at the full rate on both converter paths a nanosecond apart while the trigger, a bus trigger of one line and a zone trigger among them, reads that channel alone.
+*** `sds1000cml::REQ-SDS-295` (status not available): The instrument shall drive FPGA ball A11 with a 1 kHz square wave at 50 % duty from the 100 MHz board reference.
 ** link LNK-FAM-004-SDS1000CML-TRIGGER (unchanged, *CLAIMED*: not yet reviewed) to `sds1000cml::CAP-SDS-TRIGGER`: Trigger on edges and levels, on zones and golden masks, and in the FPGA on the frame start and content of a decoded serial bus.
 *** `sds1000cml::REQ-SDS-011` (status not available): The instrument shall qualify capture publication using the selected trigger policy.
 *** `sds1000cml::REQ-SDS-013` (status not available): The instrument shall gate captured-frame publication using registered protocol matchers.
@@ -5010,10 +5332,11 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds1000cml::REQ-SDS-095` (status not available): The instrument shall convert requested offset volts to a calibrated DAC code with the implemented per-tier slope and range clamps.
 *** `sds1000cml::REQ-SDS-096` (status not available): The instrument shall apply the selected DC, AC or ground display transform without issuing a coupling relay write.
 *** `sds1000cml::REQ-SDS-097` (status not available): The instrument shall retain each channel probe multiplier independently of analog gain programming.
+*** `sds1000cml::REQ-SDS-294` (status not available): The instrument shall apply the user calibration on its stick over the factory calibration at start, report it in its calibration source and serve /api/usercal to read, replace, remove and measure it.
 ** link LNK-FAM-004-SDS1000CML-ENHANCED-RESOLUTION (unchanged, *CLAIMED*: not yet reviewed) to `sds1000cml::CAP-SDS-ENHANCED-RESOLUTION`: Raise the effective resolution of a capture beyond the converters' eight bits, by precision-rate reduction of the sample stream and by reference-locked reconstruction of a repetitive waveform, with the gain and bandwidth cost of each setting stated.
 *** `sds1000cml::REQ-SDS-019` (status not available): The instrument shall reconstruct repetitive waveform samples using the configured alignment and stacking method.
 *** `sds1000cml::REQ-SDS-036` (status not available): The instrument shall retain the selected precision sample rate when the view timebase changes.
-*** `sds1000cml::REQ-SDS-037` (status not available): The instrument shall preserve Q8.8 fractions and record boundaries during FIR conditioning.
+*** `sds1000cml::REQ-SDS-037` (status not available): The instrument shall show a decimated record by its CIC3 alone, 3 dB down at 0.262 of its output rate, so that no step leaves its levels, and preserve its Q8.8 fractions and record boundaries.
 *** `sds1000cml::REQ-SDS-040` (status not available): The instrument shall support raw storage and legal power-of-two precision reductions without truncating Q8.8 fractions.
 *** `sds1000cml::REQ-SDS-140` (status not available): The instrument shall seed a reference stack, expose channel and gate controls, accumulate new frames, and publish compensated review means on selected stop criteria or sample-rate changes.
 *** `sds1000cml::REQ-SDS-141` (status not available): The instrument shall support gated reference matching, occurrence accumulation on a fine interpolation grid, reference-preserving reset and resolution-estimate reporting.
@@ -5039,19 +5362,19 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds1000cml::REQ-SDS-138` (status not available): The instrument shall capture and expose two display-code reference slots with independent visibility and a clear operation.
 *** `sds1000cml::REQ-SDS-139` (status not available): The instrument shall offer a background golden-mask build from distinct eligible frames on the trigger-source channel and controls for mask mode, tolerance and failure counters.
 *** `sds1000cml::REQ-SDS-203` (status not available): The instrument shall provide code-domain channel arithmetic, selected-tone residual traces and the scope's waveform references for browser display.
-*** `sds1000cml::REQ-SDS-218` (status not available): The instrument shall compare the live trace against references, the mask and math with a live difference readout, average N captures of a repeating signal into a master when F5 is pressed again in COMPARE, store it as REF A, build the mask from it, restore the previous acquisition so live captures are tested raw, and refuse a master from a signal that does not repeat, saying how to fix the trigger.
+*** `sds1000cml::REQ-SDS-218` (status not available): The instrument shall compare the live trace against references, the mask and math with a live difference readout, open a master review naming REF A and the mask test it replaces when F5 or Alt+5 is pressed again in COMPARE, and only on a separate Start activation made after that key is released (a held key and its auto-repeat ignored) average N captures of a repeating signal into a master, store it as REF A, build the mask from it and restore the previous acquisition so live captures are tested raw, return from the review on Cancel without writing a reference or mask, and refuse a master from a signal that does not repeat, saying how to fix the trigger.
 *** `sds1000cml::REQ-SDS-227` (status not available): The instrument shall keep REF A and REF B on the scope, show on the web page the references the scope holds with the setup and probes they were stored at, and store, show, hide and delete them on the scope when the page does.
 ** link LNK-FAM-004-SDS1000CML-PROTOCOL-DECODE (unchanged, *CLAIMED*: not yet reviewed) to `sds1000cml::CAP-SDS-PROTOCOL-DECODE`: Decode serial, remote-control, sensor and debug protocols from the captured channels, detect an unknown bus and fill in its settings, and stream the decoded transcript, with the device and the browser decoding a capture alike.
 *** `sds1000cml::REQ-SDS-018` (status not available): The instrument shall provide the ten protocol decoder families present in the source.
 *** `sds1000cml::REQ-SDS-207` (status not available): The instrument shall dispatch configured browser decoding and maintain bounded transcript history and watch-capture review state.
-*** `sds1000cml::REQ-SDS-214` (status not available): The instrument shall auto-detect the bus and turn decoding on when the BUS workspace is entered with decoding off, list complete packets with their bytes as hex and as a separate left-aligned string column in fixed columns that hold still while the same messages repeat, default the decode strip to hex, let the user select packets and pick bytes to trigger on, and cycle the packets, an eye diagram and a decoded stream when F2 is pressed again.
+*** `sds1000cml::REQ-SDS-214` (status not available): The instrument shall issue no bus detection when the BUS workspace is entered, whether decoding is on or off, offer in BUS an explicit Auto-detect action that warns before it runs that it may change the timebase, beside a manual route to the protocol, channel roles, rate and framing, restore the timebase and name the manual route when a detection finds no bus, keep BUS's dedicated AUTO (REQ-SDS-223), list complete packets with their bytes as hex and as a separate left-aligned string column in fixed columns that hold still while the same messages repeat, default the decode strip to hex, let the user select packets and pick bytes to trigger on, and offer the packets, an eye diagram, a decoded stream and the picture of the bus when F2 is pressed again.
 *** `sds1000cml::REQ-SDS-222` (status not available): The instrument shall, when Auto is chosen as the decode protocol, detect the bus once and write its protocol, channel roles, rate, SPI mode and bit order into the decoder settings that every decode, stream and serial trigger then uses, and detect it once more when settings it filled in have decoded nothing for about two seconds of captures after decoding the bus.
 *** `sds1000cml::REQ-SDS-223` (status not available): The instrument shall, when AUTO is pressed in the BUS workspace, forget the bus decoded, fit the vertical with the threshold midway, detect the bus again and fill in the decoder settings, and put the hardware trigger on the start of the bus's frames with a timebase that shows whole messages with every bit resolved.
 *** `sds1000cml::REQ-SDS-228` (status not available): The instrument shall, while the BUS workspace shows its Stream view, stream the bus the decoder settings name (in hardware, or in software for REQ-SDS-240) with the stop the BUS sheet holds and show its transcript, and end that stream when the view is left.
 *** `sds1000cml::REQ-SDS-229` (status not available): The instrument shall decode two-wire SPI, UART and I2C in the FPGA from the converters' samples, timing each line's edges by interpolation between samples, and trigger on the decoded bytes for SPI clocks up to 104 MHz, UART rates up to 62.5 MBd and I2C clocks up to 3.4 MHz.
 *** `sds1000cml::REQ-SDS-230` (status not available): The instrument shall read SPI's data line, in the FPGA's receiver on the samples and in the software decoders, at the data delay the BUS sheet holds after the clock's sampling edge (on Auto, the middle of the data's eye measured on the full-rate record), and show the delay and the timing margin left each side of it.
 *** `sds1000cml::REQ-SDS-238` (status not available): The instrument shall, on Auto and AUTO in BUS, detect each protocol of REQ-SDS-232 to REQ-SDS-236 from an edge-triggered capture, naming it only on its own check, fill in its settings and arm its frame-start match on the FPGA's serial trigger.
-*** `sds1000cml::REQ-SDS-240` (status not available): The instrument shall stream each protocol of REQ-SDS-232 to REQ-SDS-236 into the decoded-stream transcript, gap-free where its shortest feature spans three and a half buckets of the gap-free stream, and as back-to-back records otherwise, and show which of the two it streams in.
+*** `sds1000cml::REQ-SDS-240` (status not available): The instrument shall stream each protocol of REQ-SDS-232 to REQ-SDS-236 into the decoded-stream transcript, gap-free where its shortest feature spans three and a half buckets of the gap-free stream, and as back-to-back records otherwise, show which of the two it streams in, and say in the transcript each stretch of the stream that was not decoded, at its place and with its size.
 *** `sds1000cml::REQ-SDS-256` (status not available): The instrument shall, on Auto and AUTO in BUS, name each protocol of REQ-SDS-250 to REQ-SDS-255 from a capture only on its own evidence (its checks, its timing classes or its handshake) and fill in its settings, without naming any other protocol's capture as one of them.
 *** `sds1000cml::REQ-SDS-260` (status not available): The instrument shall stream each protocol of REQ-SDS-250 to REQ-SDS-255 into the decoded-stream transcript as REQ-SDS-240 streams its protocols, gap-free or as back-to-back records, and show which of the two it streams in.
 ** link LNK-FAM-004-SDS1000CML-BUS-ANALYSIS (unchanged, *CLAIMED*: not yet reviewed) to `sds1000cml::CAP-SDS-BUS-ANALYSIS`: Read a decoded bus as the transactions of the chip or protocol layer it carries, and present it as what it carries: MIDI notes and files, light levels, key presses and digital audio.
@@ -5080,7 +5403,7 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds1000cml::REQ-SDS-277` (status not available): The instrument shall give the acquisition to the last one to act, namely on a key or knob of the LCD outside SOUND, or AUTO, RUN/STOP or SINGLE, end a web or phone page's audio stream at once and refuse its stream until a page takes the scope again (its button, or SOUND shown anew), show the page paused with a button to take the scope, and name a page holding the stream on the LCD with AUTO as the key that takes it back.
 ** link LNK-FAM-004-SDS1000CML-SETTINGS (unchanged, *CLAIMED*: not yet reviewed) to `sds1000cml::CAP-SDS-SETTINGS`: Keep the instrument's setup across power cycles, applying only valid values and falling back to defaults when a saved setup cannot be read.
 *** `sds1000cml::REQ-SDS-072` (status not available): The instrument shall normalize persisted instrument settings before applying hardware-facing values.
-*** `sds1000cml::REQ-SDS-089` (status not available): The instrument shall persist versioned setup snapshots and fall back to defaults when a snapshot cannot be loaded.
+*** `sds1000cml::REQ-SDS-089` (status not available): The instrument shall persist versioned setup snapshots, take one saved by release 1.5.1 with the meaning it had there, refuse one of a newer version in words and leave it unchanged, and fall back to defaults when a snapshot cannot be loaded.
 *** `sds1000cml::REQ-SDS-090` (status not available): The instrument shall save changed settings after the settling interval and flush pending changes when the saver stops.
 ** link LNK-FAM-004-SDS1000CML-SUPERVISED-OPERATION (unchanged, *CLAIMED*: not yet reviewed) to `sds1000cml::CAP-SDS-SUPERVISED-OPERATION`: Start the one application the same way every time under the OTA agent, take the scope over from the factory firmware, keep the application healthy and recover it through the application slots, and hand the scope back to the factory firmware on request.
 *** `sds1000cml::REQ-SDS-003` (status not available): The instrument shall start one way only, under the OTA agent and with its embedded images, loading the general image, verifying the SRAM transport and starting the acquisition worker before any capture command.
@@ -5123,6 +5446,7 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds800xhd::REQ-HD-005` (status not available): The instrument shall read a record out one channel and one window at a time through the AXI DMA into the coherent buffer as 16-bit codes with their scale.
 *** `sds800xhd::REQ-HD-010` (status not available): The instrument shall measure each read-out frame with the core's automatic measurements.
 *** `sds800xhd::REQ-HD-015` (status not available): The instrument shall, on its open PL image, present the register ABI of spec 20 with the identity block first and the compat planes the board and the unit's drivers use, decide every trigger in the PL and never write a stream block in part.
+*** `sds800xhd::REQ-HD-021` (status not available): The instrument shall take a trigger holdoff of up to 30 seconds, the longest its trigger engine holds off, from the panel, the web page, SCPI and a recalled setup, shorten a longer one to that, and state the limit in its capabilities.
 ** link LNK-FAM-004-SDS800XHD-SETTINGS (unchanged, *CLAIMED*: not yet reviewed) to `sds800xhd::CAP-HD-SETTINGS`: Keep the instrument state across power cycles and know the unit's model and options.
 *** `sds800xhd::REQ-HD-011` (status not available): The instrument shall keep its instrument state on p12, written with fsync, and recall it at power-on.
 ** link LNK-FAM-004-SDS800XHD-SUPERVISION (unchanged, *CLAIMED*: not yet reviewed) to `sds800xhd::CAP-HD-SUPERVISION`: Run and update the app under the core's supervisor with A/B slots and rollback.
@@ -5154,7 +5478,7 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds1000dl::REQ-SDS-082` (status not available): The instrument shall serialize legacy SRAM control commands through the CS1 register protocol with acknowledgement and cancellable waits.
 *** `sds1000dl::REQ-SDS-083` (status not available): The instrument shall expose legacy SRAM acquisition state, record geometry, sample format, sample rate and data-fault metadata.
 *** `sds1000dl::REQ-SDS-084` (status not available): The instrument shall return ten logical ADC bytes after the legacy snapshot command completes.
-*** `sds1000dl::REQ-SDS-126` (status not available): The instrument shall retain the existing cross-frame uniformity fields in its status document with neutral values when the active acquisition loop does not calculate them.
+*** `sds1000dl::REQ-SDS-126` (status not available): The instrument shall serve the cross-frame uniformity fields in its status document with neutral values when the active acquisition loop does not calculate them.
 *** `sds1000dl::REQ-SDS-127` (status not available): The instrument shall expose shared-loop snapshots, bounded web command history, board diagnostics and the board's tuning document through the existing API.
 *** `sds1000dl::REQ-SDS-128` (status not available): The instrument shall report board acquisition and read-error counters, converter health and recovery findings through diagnostics while retaining the existing status schema.
 *** `sds1000dl::REQ-SDS-129` (status not available): The instrument shall encode inherited-descriptor register transactions, guard normal writes and expose checked pop operations that report transfer failures.
@@ -5166,7 +5490,8 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds1000dl::REQ-SDS-189` (status not available): The instrument shall emit the high and low values on successive output clock edges and provide complementary differential outputs where a DDR pair is used.
 *** `sds1000dl::REQ-SDS-190` (status not available): The instrument shall register input lanes through two stages, accumulate observed high and low activity until gate reset, and saturate transition counts within each configured monitoring window.
 *** `sds1000dl::REQ-SDS-231` (status not available): The instrument shall, after every configuration of the acquisition FPGA (at start and after every image load), restart the converters' encode clocks and check that every converter core converts, check again every minute while acquiring and on a full-rate record with a held core, bring cores that hold one code under a moving input back by restarting the encode clocks and then by loading the image again, and show a notice and a status flag naming the converters that stay stuck.
-*** `sds1000dl::REQ-SDS-293` (status not available): The instrument shall sample a lone real-time channel at 50 ns/div or faster on all four converter cores a quarter encode period apart.
+*** `sds1000dl::REQ-SDS-293` (status not available): The instrument shall sample a lone real-time channel set to 50 ns/div or faster, whose trigger (a bus trigger of one line and a zone trigger among them) reads that channel or runs free, on all four converter cores a quarter encode period apart.
+*** `sds1000dl::REQ-SDS-295` (status not available): The instrument shall drive FPGA ball A11 with a 1 kHz square wave at 50 % duty from the 100 MHz board reference.
 ** link LNK-FAM-004-SDS1000DL-TRIGGER (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-TRIGGER`: Trigger on edges and levels, on zones and golden masks, and in the FPGA on the frame start and content of a decoded serial bus.
 *** `sds1000dl::REQ-SDS-011` (status not available): The instrument shall qualify capture publication using the selected trigger policy.
 *** `sds1000dl::REQ-SDS-013` (status not available): The instrument shall gate captured-frame publication using registered protocol matchers.
@@ -5183,10 +5508,11 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds1000dl::REQ-SDS-095` (status not available): The instrument shall convert requested offset volts to a calibrated DAC code with the implemented per-tier slope and range clamps.
 *** `sds1000dl::REQ-SDS-096` (status not available): The instrument shall apply the selected DC, AC or ground display transform without issuing a coupling relay write.
 *** `sds1000dl::REQ-SDS-097` (status not available): The instrument shall retain each channel probe multiplier independently of analog gain programming.
+*** `sds1000dl::REQ-SDS-294` (status not available): The instrument shall apply the user calibration on its stick over the factory calibration at start, report it in its calibration source and serve /api/usercal to read, replace, remove and measure it.
 ** link LNK-FAM-004-SDS1000DL-ENHANCED-RESOLUTION (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-ENHANCED-RESOLUTION`: Raise the effective resolution of a capture beyond the converters' eight bits, by precision-rate reduction of the sample stream and by reference-locked reconstruction of a repetitive waveform, with the gain and bandwidth cost of each setting stated.
 *** `sds1000dl::REQ-SDS-019` (status not available): The instrument shall reconstruct repetitive waveform samples using the configured alignment and stacking method.
 *** `sds1000dl::REQ-SDS-036` (status not available): The instrument shall retain the selected precision sample rate when the view timebase changes.
-*** `sds1000dl::REQ-SDS-037` (status not available): The instrument shall preserve Q8.8 fractions and record boundaries during FIR conditioning.
+*** `sds1000dl::REQ-SDS-037` (status not available): The instrument shall show a decimated record by its CIC3 alone, 3 dB down at 0.262 of its output rate, so that no step leaves its levels, and preserve its Q8.8 fractions and record boundaries.
 *** `sds1000dl::REQ-SDS-040` (status not available): The instrument shall support raw storage and legal power-of-two precision reductions without truncating Q8.8 fractions.
 *** `sds1000dl::REQ-SDS-140` (status not available): The instrument shall seed a reference stack, expose channel and gate controls, accumulate new frames, and publish compensated review means on selected stop criteria or sample-rate changes.
 *** `sds1000dl::REQ-SDS-141` (status not available): The instrument shall support gated reference matching, occurrence accumulation on a fine interpolation grid, reference-preserving reset and resolution-estimate reporting.
@@ -5212,19 +5538,19 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds1000dl::REQ-SDS-138` (status not available): The instrument shall capture and expose two display-code reference slots with independent visibility and a clear operation.
 *** `sds1000dl::REQ-SDS-139` (status not available): The instrument shall offer a background golden-mask build from distinct eligible frames on the trigger-source channel and controls for mask mode, tolerance and failure counters.
 *** `sds1000dl::REQ-SDS-203` (status not available): The instrument shall provide code-domain channel arithmetic, selected-tone residual traces and the scope's waveform references for browser display.
-*** `sds1000dl::REQ-SDS-218` (status not available): The instrument shall compare the live trace against references, the mask and math with a live difference readout, average N captures of a repeating signal into a master when F5 is pressed again in COMPARE, store it as REF A, build the mask from it, restore the previous acquisition so live captures are tested raw, and refuse a master from a signal that does not repeat, saying how to fix the trigger.
+*** `sds1000dl::REQ-SDS-218` (status not available): The instrument shall compare the live trace against references, the mask and math with a live difference readout, open a master review naming REF A and the mask test it replaces when F5 or Alt+5 is pressed again in COMPARE, and only on a separate Start activation made after that key is released (a held key and its auto-repeat ignored) average N captures of a repeating signal into a master, store it as REF A, build the mask from it and restore the previous acquisition so live captures are tested raw, return from the review on Cancel without writing a reference or mask, and refuse a master from a signal that does not repeat, saying how to fix the trigger.
 *** `sds1000dl::REQ-SDS-227` (status not available): The instrument shall keep REF A and REF B on the scope, show on the web page the references the scope holds with the setup and probes they were stored at, and store, show, hide and delete them on the scope when the page does.
 ** link LNK-FAM-004-SDS1000DL-PROTOCOL-DECODE (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-PROTOCOL-DECODE`: Decode serial, remote-control, sensor and debug protocols from the captured channels, detect an unknown bus and fill in its settings, and stream the decoded transcript, with the device and the browser decoding a capture alike.
 *** `sds1000dl::REQ-SDS-018` (status not available): The instrument shall provide the ten protocol decoder families present in the source.
 *** `sds1000dl::REQ-SDS-207` (status not available): The instrument shall dispatch configured browser decoding and maintain bounded transcript history and watch-capture review state.
-*** `sds1000dl::REQ-SDS-214` (status not available): The instrument shall auto-detect the bus and turn decoding on when the BUS workspace is entered with decoding off, list complete packets with their bytes as hex and as a separate left-aligned string column in fixed columns that hold still while the same messages repeat, default the decode strip to hex, let the user select packets and pick bytes to trigger on, and cycle the packets, an eye diagram and a decoded stream when F2 is pressed again.
+*** `sds1000dl::REQ-SDS-214` (status not available): The instrument shall issue no bus detection when the BUS workspace is entered, whether decoding is on or off, offer in BUS an explicit Auto-detect action that warns before it runs that it may change the timebase, beside a manual route to the protocol, channel roles, rate and framing, restore the timebase and name the manual route when a detection finds no bus, keep BUS's dedicated AUTO (REQ-SDS-223), list complete packets with their bytes as hex and as a separate left-aligned string column in fixed columns that hold still while the same messages repeat, default the decode strip to hex, let the user select packets and pick bytes to trigger on, and offer the packets, an eye diagram, a decoded stream and the picture of the bus when F2 is pressed again.
 *** `sds1000dl::REQ-SDS-222` (status not available): The instrument shall, when Auto is chosen as the decode protocol, detect the bus once and write its protocol, channel roles, rate, SPI mode and bit order into the decoder settings that every decode, stream and serial trigger then uses, and detect it once more when settings it filled in have decoded nothing for about two seconds of captures after decoding the bus.
 *** `sds1000dl::REQ-SDS-223` (status not available): The instrument shall, when AUTO is pressed in the BUS workspace, forget the bus decoded, fit the vertical with the threshold midway, detect the bus again and fill in the decoder settings, and put the hardware trigger on the start of the bus's frames with a timebase that shows whole messages with every bit resolved.
 *** `sds1000dl::REQ-SDS-228` (status not available): The instrument shall, while the BUS workspace shows its Stream view, stream the bus the decoder settings name (in hardware, or in software for REQ-SDS-240) with the stop the BUS sheet holds and show its transcript, and end that stream when the view is left.
 *** `sds1000dl::REQ-SDS-229` (status not available): The instrument shall decode two-wire SPI, UART and I2C in the FPGA from the converters' samples, timing each line's edges by interpolation between samples, and trigger on the decoded bytes for SPI clocks up to 104 MHz, UART rates up to 62.5 MBd and I2C clocks up to 3.4 MHz.
 *** `sds1000dl::REQ-SDS-230` (status not available): The instrument shall read SPI's data line, in the FPGA's receiver on the samples and in the software decoders, at the data delay the BUS sheet holds after the clock's sampling edge (on Auto, the middle of the data's eye measured on the full-rate record), and show the delay and the timing margin left each side of it.
 *** `sds1000dl::REQ-SDS-238` (status not available): The instrument shall, on Auto and AUTO in BUS, detect each protocol of REQ-SDS-232 to REQ-SDS-236 from an edge-triggered capture, naming it only on its own check, fill in its settings and arm its frame-start match on the FPGA's serial trigger.
-*** `sds1000dl::REQ-SDS-240` (status not available): The instrument shall stream each protocol of REQ-SDS-232 to REQ-SDS-236 into the decoded-stream transcript, gap-free where its shortest feature spans three and a half buckets of the gap-free stream, and as back-to-back records otherwise, and show which of the two it streams in.
+*** `sds1000dl::REQ-SDS-240` (status not available): The instrument shall stream each protocol of REQ-SDS-232 to REQ-SDS-236 into the decoded-stream transcript, gap-free where its shortest feature spans three and a half buckets of the gap-free stream, and as back-to-back records otherwise, show which of the two it streams in, and say in the transcript each stretch of the stream that was not decoded, at its place and with its size.
 *** `sds1000dl::REQ-SDS-256` (status not available): The instrument shall, on Auto and AUTO in BUS, name each protocol of REQ-SDS-250 to REQ-SDS-255 from a capture only on its own evidence (its checks, its timing classes or its handshake) and fill in its settings, without naming any other protocol's capture as one of them.
 *** `sds1000dl::REQ-SDS-260` (status not available): The instrument shall stream each protocol of REQ-SDS-250 to REQ-SDS-255 into the decoded-stream transcript as REQ-SDS-240 streams its protocols, gap-free or as back-to-back records, and show which of the two it streams in.
 ** link LNK-FAM-004-SDS1000DL-BUS-ANALYSIS (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-BUS-ANALYSIS`: Read a decoded bus as the transactions of the chip or protocol layer it carries, and present it as what it carries: MIDI notes and files, light levels, key presses and digital audio.
@@ -5239,7 +5565,7 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds1000dl::REQ-SDS-281` (status not available): The instrument shall offer on its own screen, as the BUS workspace's fourth view, the newest capture's decode drawn as what it carries, namely a MIDI keyboard with the capture's pushes and releases above their keys, a DMX512 universe's levels, an LED strip's colours, a PS/2 keyboard's key presses and releases, a reading for an IR remote, a caliper, a Wiegand reader, a PWM line, a DCF77 clock and an encoder or stepper, LIN's and CAN's frames by identifier, and a UART's text.
 ** link LNK-FAM-004-SDS1000DL-SETTINGS (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-SETTINGS`: Keep the instrument's setup across power cycles, applying only valid values and falling back to defaults when a saved setup cannot be read.
 *** `sds1000dl::REQ-SDS-072` (status not available): The instrument shall normalize persisted instrument settings before applying hardware-facing values.
-*** `sds1000dl::REQ-SDS-089` (status not available): The instrument shall persist versioned setup snapshots and fall back to defaults when a snapshot cannot be loaded.
+*** `sds1000dl::REQ-SDS-089` (status not available): The instrument shall persist versioned setup snapshots, take one saved by release 1.5.1 with the meaning it had there, refuse one of a newer version in words and leave it unchanged, and fall back to defaults when a snapshot cannot be loaded.
 *** `sds1000dl::REQ-SDS-090` (status not available): The instrument shall save changed settings after the settling interval and flush pending changes when the saver stops.
 ** link LNK-FAM-004-SDS1000DL-SUPERVISED-OPERATION (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-SUPERVISED-OPERATION`: Start the one application the same way every time under the OTA agent, take the scope over from the factory firmware, keep the application healthy and recover it through the application slots, and hand the scope back to the factory firmware on request.
 *** `sds1000dl::REQ-SDS-003` (status not available): The instrument shall start one way only, under the OTA agent and with its embedded images, loading the general image, verifying the SRAM transport and starting the acquisition worker before any capture command.
@@ -5282,12 +5608,23 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `core::REQ-DSO-069` (status not available): The instrument shall encode supported calibrated waveform export formats.
 *** `core::REQ-DSO-071` (status not available): The instrument shall render browser trace surfaces through the graphics pipeline.
 *** `core::REQ-DSO-1004` (status not available): The instrument shall draw, measure and list in its web client the channels and controls its scope capabilities declare.
-*** `core::REQ-DSO-161` (status not available): The instrument shall expose its default web assets and API routes and provide a client epoch claim checked by frame requests.
+*** `core::REQ-DSO-161` (status not available): The instrument shall expose its default web assets and API routes and provide a client epoch claim checked by every request of a page, so that a page another browser took over neither reads nor changes the scope.
 *** `core::REQ-DSO-162` (status not available): The instrument shall dispatch web control requests to acquisition, analog, panel and analysis owners with the validation implemented by each route.
 *** `core::REQ-DSO-202` (status not available): The instrument shall map record coordinates into browser viewports and support bounded zoom, pan, cursor and marker interactions.
 *** `core::REQ-DSO-204` (status not available): The instrument shall maintain browser display state and operator controls for acquisition, triggering, scale, view selection and device autoset.
-*** `core::REQ-DSO-219` (status not available): The instrument shall offer in its web app the same five workspaces with keyboard switching, a fixed instrument strip for run control, timebase, channels and trigger, and an all-settings view, replacing the single dock of cards.
+*** `core::REQ-DSO-219` (status not available): The instrument shall offer in its web app the same five workspaces with keyboard switching, a fixed instrument strip for run control, timebase, channels and trigger, and an all-settings view.
 *** `core::REQ-DSO-220` (status not available): The instrument shall serve a phone remote page that changes every setting through the sheet model without opening a sheet on the LCD, shows only control state, keeps a change history with undo, and keeps the phone awake where the browser allows.
+*** `core::REQ-DSO-301` (status not available): The instrument shall allow its web page one pending request per control, send one request per activation while a reply is pending, show the pending value apart from the confirmed one, restore the confirmed value and show the scope's reason beside the control when the scope refuses a change, read the scope's status again before offering a retry when an acknowledgement is lost, and send nothing, say why and show the value of before when a number field is left empty, holds no number or holds one outside its limits.
+*** `core::REQ-DSO-302` (status not available): The instrument shall never resend a toggle, a setup write or a master operation by itself after a timeout, a lost acknowledgement or a reconnection, sending it again only on a fresh operator activation.
+*** `core::REQ-DSO-303` (status not available): The instrument shall, when its web page loses the scope, keep the last picture marked stale with its frame identity and suspend every write, and on reconnecting check the page's client epoch (REQ-DSO-161), reload the capabilities and status before accepting fresh frames, and discard replies to the earlier session's requests. Every request of the web page and the phone remote ends after a stated time when it is not answered, and a control has one request on its way at a time and then sends its newest value.
+*** `core::REQ-DSO-304` (status not available): The instrument shall show the scope's acquisition state (running, waiting, triggered, Single armed, stopped, disconnected) on the LCD and the web page apart from the Run/Stop and Single actions, keep the final record and its frame number when stopped, show a previous record as previous while a trigger waits or Single is armed, and never label a previous, held or stale record as a fresh capture.
+*** `core::REQ-DSO-305` (status not available): The instrument shall hold the web page's displayed frame on Freeze without sending any acquisition command, label it Frozen with its original frame identity until it is released, keep showing the scope's acquisition state as it changes, let no reply already in flight replace the held frame, and send no Run on Unfreeze.
+*** `core::REQ-DSO-308` (status not available): The instrument shall lay its web page out on a desktop as a header with the workspace tabs in the panel's order (Scope, Bus, Spectrum, Measure, Compare, then Sound), a tall plot over its overview, a right-hand column of readings and inspectors, and the fixed bottom strip of REQ-DSO-219 (Acquire, Timebase, CH1, CH2, trigger) in the same place in every workspace, show both channels' eight readings in Scope without opening Measure, and keep each pane's size and every instrument setting when the workspace changes.
+*** `core::REQ-DSO-310` (status not available): The instrument shall zoom, pan and reset its view of a record on the LCD and the web page without sending any acquisition command, show the zoomed view's time per division apart from the hardware timebase, keep the overview's bracket on the visible interval of the same record, and offer a visible reset to the whole record.
+*** `core::REQ-DSO-313` (status not available): The instrument shall offer only the modes, depths and rates the connected scope reports, show the actual sample rate beside the depth, explain an unavailable choice (on the DL+ the external SRAM depth, BUS Stream and SOUND) where it is usually found, never substitute another mode silently, keep BUS packet decoding on a scope without Stream, and keep the current workspace when Alt+6 is pressed on a scope without SOUND.
+*** `core::REQ-DSO-314` (status not available): The instrument shall name the frame and extent of an export, write PNG from the plot as rendered and CSV from the held frame's arrays with their actual sample interval, stating any stride in the header and before a large export, refuse CSV with the reason when there are no sampled data, and on the LCD save the whole screen to USB on Print or say why it cannot.
+*** `core::REQ-DSO-317` (status not available): The instrument shall let a focused control or editor take Space, Enter and typed keys before any global shortcut, cancel an uncommitted edit, then close its editor, then restore a maximized pane on successive Esc, return focus to the control that opened an editor, and give every marker and cursor a keyboard route.
+*** `core::REQ-DSO-418` (status not available): The instrument shall offer in the web view of a touch scope the same drawers, names and values as on its screen.
 ** link LNK-FAM-005-CORE-REMOTE-PROGRAMMING (unchanged, *CLAIMED*: not yet reviewed) to `core::CAP-DSO-REMOTE-PROGRAMMING`: Control the instrument and transfer waveforms from a host program with SCPI commands over VXI-11.
 *** `core::REQ-DSO-024` (status not available): The instrument shall serve implemented SCPI commands and waveform transfers through VXI-11.
 ** link LNK-FAM-005-SDS1000CML-WEB-UI (unchanged, *CLAIMED*: not yet reviewed) to `sds1000cml::CAP-SDS-WEB-UI`: Operate and observe the instrument from a web browser and a phone on the network, with the same workspaces and settings as the front panel, and export calibrated waveforms.
@@ -5297,7 +5634,7 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds1000cml::REQ-SDS-162` (status not available): The instrument shall dispatch web control requests to acquisition, analog, panel and analysis owners with the validation implemented by each route.
 *** `sds1000cml::REQ-SDS-202` (status not available): The instrument shall map record coordinates into browser viewports and support bounded zoom, pan, cursor and marker interactions.
 *** `sds1000cml::REQ-SDS-204` (status not available): The instrument shall maintain browser display state and operator controls for acquisition, triggering, scale, view selection and device autoset.
-*** `sds1000cml::REQ-SDS-219` (status not available): The instrument shall offer in its web app the same five workspaces with keyboard switching, a fixed instrument strip for run control, timebase, channels and trigger, and an all-settings view, replacing the single dock of cards.
+*** `sds1000cml::REQ-SDS-219` (status not available): The instrument shall offer in its web app the same five workspaces with keyboard switching, a fixed instrument strip for run control, timebase, channels and trigger, and an all-settings view.
 *** `sds1000cml::REQ-SDS-220` (status not available): The instrument shall serve a phone remote page that changes every setting through the sheet model without opening a sheet on the LCD, shows only control state, keeps a change history with undo, and keeps the phone awake where the browser allows.
 ** link LNK-FAM-005-SDS1000CML-REMOTE-PROGRAMMING (unchanged, *CLAIMED*: not yet reviewed) to `sds1000cml::CAP-SDS-REMOTE-PROGRAMMING`: Control the instrument and transfer waveforms from a host program with SCPI commands over VXI-11.
 *** `sds1000cml::REQ-SDS-024` (status not available): The instrument shall serve implemented SCPI commands and waveform transfers through VXI-11.
@@ -5310,52 +5647,95 @@ Each requirement of this model with the requirement links (`model/req-links.yml`
 *** `sds1000dl::REQ-SDS-162` (status not available): The instrument shall dispatch web control requests to acquisition, analog, panel and analysis owners with the validation implemented by each route.
 *** `sds1000dl::REQ-SDS-202` (status not available): The instrument shall map record coordinates into browser viewports and support bounded zoom, pan, cursor and marker interactions.
 *** `sds1000dl::REQ-SDS-204` (status not available): The instrument shall maintain browser display state and operator controls for acquisition, triggering, scale, view selection and device autoset.
-*** `sds1000dl::REQ-SDS-219` (status not available): The instrument shall offer in its web app the same five workspaces with keyboard switching, a fixed instrument strip for run control, timebase, channels and trigger, and an all-settings view, replacing the single dock of cards.
+*** `sds1000dl::REQ-SDS-219` (status not available): The instrument shall offer in its web app the same five workspaces with keyboard switching, a fixed instrument strip for run control, timebase, channels and trigger, and an all-settings view.
 *** `sds1000dl::REQ-SDS-220` (status not available): The instrument shall serve a phone remote page that changes every setting through the sheet model without opening a sheet on the LCD, shows only control state, keeps a change history with undo, and keeps the phone awake where the browser allows.
 ** link LNK-FAM-005-SDS1000DL-REMOTE-PROGRAMMING (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-REMOTE-PROGRAMMING`: Control the instrument and transfer waveforms from a host program with SCPI commands over VXI-11.
 *** `sds1000dl::REQ-SDS-024` (status not available): The instrument shall serve implemented SCPI commands and waveform transfers through VXI-11.
 * *REQ-FAM-006*: The scope shall draw its user interface with the core's design system.
 ** link LNK-FAM-006-CORE-FRONT-PANEL (unchanged, *CLAIMED*: not yet reviewed) to `core::CAP-DSO-FRONT-PANEL`: Operate the instrument from its own front panel and LCD: task workspaces, settings sheets, knob tools, indicators, the screen saver and screen images.
-*** `core::REQ-DSO-021` (status not available): The instrument shall render instrument data with bitmap text and scaled readout labels on an 800 by 480 RGB565 little-endian surface, export screen images, and present complete back buffers through the Linux framebuffer interface.
-*** `core::REQ-DSO-135` (status not available): The instrument shall translate matrix edges and queued named actions into instrument commands, resynchronize knob state from authoritative snapshots and expose running, channel and mode indicators.
-*** `core::REQ-DSO-136` (status not available): The instrument shall expose softkey menus, bounded control ladders, cursor and decode settings, and shared display state for rendering and setup restoration.
-*** `core::REQ-DSO-168` (status not available): The instrument shall assemble display state from acquisition and UI owners and render panel and screenshot surfaces from that state.
-*** `core::REQ-DSO-211` (status not available): The instrument shall switch between the SCOPE, BUS, SPECTRUM, MEASURE and COMPARE workspaces with F1-F5 while no settings sheet is open, show them as a pictogram rail at most 30 px wide at the right edge of the LCD with the active one highlighted, and show the active workspace's next view when its key is pressed again.
-*** `core::REQ-DSO-212` (status not available): The instrument shall open a full-screen settings sheet on Menu On/Off or a menu key, with tabs that cover every setting and each row's options written out, pick the highlighted row's option with F1-F5, change tab with S/DIV, move rows with Adjust, close the sheet on the key of the open tab, and run actions only from labelled F-keys.
-*** `core::REQ-DSO-213` (status not available): The instrument shall give Adjust and its push one job named on a tool line in each workspace, move the trigger position with Horizontal Position in every workspace until its push switches it to the workspace's second job named on the tool line (a second push, a workspace or view change or an opened sheet returning it to the trigger position, and the push centring the trigger where there is no second job), and keep the printed jobs of V/DIV, vertical Position, Level, S/DIV and their pushes (Variable, Zero, Zoom), with V/DIV and S/DIV turning the way their printed arcs show.
+*** `core::REQ-DSO-021` (status not available): The instrument shall render instrument data with text and scaled readout labels on an 800 by 480 RGB565 little-endian surface, export screen images, and present complete back buffers through the Linux framebuffer interface.
+*** `core::REQ-DSO-135` (status not available): The instrument shall translate matrix edges and queued named actions into instrument commands, resynchronize knob state from authoritative snapshots expose running, channel and mode indicators, and answer every key, push and knob on the screen, by what it changed there or by a notice of what it did or why it did nothing.
+*** `core::REQ-DSO-136` (status not available): The instrument shall expose settings sheets, bounded control ladders, cursor and decode settings, and shared display state for rendering and setup restoration, for ten seconds after Default Setup, a recalled setup or a reference replaced or deleted at the instrument put back the whole state it replaced when the same action is pressed again (a remote's repeated command undoing nothing), and end Default Setup in the SCOPE workspace with every menu and the focus view closed and the trigger level at the middle of CH1's signal, or at 0 V when the captures of the first second after its inputs have settled show no signal.
+*** `core::REQ-DSO-168` (status not available): The instrument shall assemble display state from acquisition and UI owners and render panel and screenshot surfaces from that state, the panel's head showing the page's address as it is typed into a browser, with its scheme, at the same place in every workspace, whole or not at all.
+*** `core::REQ-DSO-211` (status not available): The instrument shall switch between the SCOPE, BUS, SPECTRUM, MEASURE and COMPARE workspaces with F1-F5 while no settings sheet is open, show them as a rail of their names at most 36 px wide at the right edge of the LCD with the active one highlighted, and when the active workspace's key is pressed again show its other view in SCOPE and MEASURE and, in BUS and SPECTRUM, open a list of its views from which F1-F4 show the one they name and no other, F5 runs the shown view's own action and Menu, or 10 s without a press, leaves the view as it was, except that F5 pressed again in COMPARE opens the master review of REQ-DSO-218 and changes no view, and a key held down counts as one press, its auto-repeat ignored, and give the trigger channel's frequency on every screen and say which readings are of an earlier capture while it waits for a trigger.
+*** `core::REQ-DSO-212` (status not available): The instrument shall open a full-screen settings sheet on Menu On/Off or a menu key, with tabs that cover every setting and each row's options written out, a row the other settings leave without use changed by no key and answered with what it needs, the rows of the trigger types not running and the limits their condition does not use left out, the pulse trigger given the condition "shorter than" just over the source's measured pulse when it is chosen without one, and a help guide whose workspaces, views, tabs and keys are those the instrument has, pick the highlighted row's option with F1-F5, edit it with the Adjust push (Adjust then changes it, a number whose values are no ladder digit by digit, the push again, Horizontal Position and F2/F3 choosing the digit, so that any value in its range is set exactly; F1 brings back the value it had, F4 sets its factory value and F5 ends the edit), change tab with S/DIV, move rows with Adjust, close the sheet on the key of the open tab, run actions only from labelled F-keys, and in every review, editor and picker cancel with F1 without a change and commit with F5.
+*** `core::REQ-DSO-213` (status not available): The instrument shall give Adjust and its push jobs named on a tool line in each workspace, where a view tunes two things (cursor A and B in SCOPE and MEASURE, there the readouts too while they are more than its rows, the peaks and a fine marker, the eye's threshold and sample point, what stops a stream and its transcript) switch Adjust between them with its push, change nothing with Adjust in SCOPE while the cursors are off until its push takes the number set in a sheet or used in the last minute, which a second push or 10 s without use releases, move the trigger position with Horizontal Position in every workspace and centre the trigger with its push always, whatever menu is open, and keep the printed jobs of V/DIV, vertical Position, S/DIV and their pushes (Variable, Zero, Zoom), with V/DIV and S/DIV turning the way their printed arcs show, with a detent of the Level knob going on to the next round multiple of a 1-2-5 step of at most a twentieth of the source's V/div, and with the Level push setting the trigger level to 50 % of the source's signal, as the 50 % key does.
 *** `core::REQ-DSO-221` (status not available): The instrument shall show only a small live scope drifting over a black LCD after no input has reached the panel for the Screen saver time, draw the LCD black and switch its backlight off after none has for the Screen off time, and let a key or knob on the scope that wakes the screen do nothing else.
-*** `core::REQ-DSO-299` (status not available): The instrument shall lay the same workspaces, views, sheets and rows out for a finger on a scope whose profile has a touch screen and no F-keys - readouts that open their sheets, a touch bar with the workspaces, the workspace's views and the actions, sheet rows with their own touch controls - reach every choice an F-key or a knob job reaches by a tap, and act on the waveform's view alone (box zoom, pinch, two-finger pan, double-tap reset) without changing any setting.
+*** `core::REQ-DSO-304` (status not available): The instrument shall show the scope's acquisition state (running, waiting, triggered, Single armed, stopped, disconnected) on the LCD and the web page apart from the Run/Stop and Single actions, keep the final record and its frame number when stopped, show a previous record as previous while a trigger waits or Single is armed, and never label a previous, held or stale record as a fresh capture.
+*** `core::REQ-DSO-309` (status not available): The instrument shall lay its 800 x 480 LCD out with the active workspace and acquisition state on the top line, the F1-F5 rail of REQ-DSO-211 with each of its five rows level with its key and an inactive choice marked as such, and a bottom tool line naming the current Adjust and Horizontal Position jobs (REQ-DSO-213) beside the channel summaries, keep readings off the traces, and need no touch.
+*** `core::REQ-DSO-310` (status not available): The instrument shall zoom, pan and reset its view of a record on the LCD and the web page without sending any acquisition command, show the zoomed view's time per division apart from the hardware timebase, keep the overview's bracket on the visible interval of the same record, and offer a visible reset to the whole record.
+*** `core::REQ-DSO-313` (status not available): The instrument shall offer only the modes, depths and rates the connected scope reports, show the actual sample rate beside the depth, explain an unavailable choice (on the DL+ the external SRAM depth, BUS Stream and SOUND) where it is usually found, never substitute another mode silently, keep BUS packet decoding on a scope without Stream, and keep the current workspace when Alt+6 is pressed on a scope without SOUND.
+*** `core::REQ-DSO-314` (status not available): The instrument shall name the frame and extent of an export, write PNG from the plot as rendered and CSV from the held frame's arrays with their actual sample interval, stating any stride in the header and before a large export, refuse CSV with the reason when there are no sampled data, and on the LCD save the whole screen to USB on Print or say why it cannot.
+*** `core::REQ-DSO-321` (status not available): The instrument shall give a Y-T plot on the non-touch LCD side margins no wider than its axis numbers or a channel's zero badge need, with each channel's zero badge on that channel's side (CH1 left, CH2 right), the time ruler and the trigger's time and level badges inside the graticule, the level badge on the side of the trigger's source channel, the channels' settings, the knobs' jobs, the trigger mode and the depth in one bottom row and readings that keep their columns when one changes width, and switch with the DISPLAY key, while no settings sheet is open, a focus view on and off in which the Y-T plot takes the whole screen with the state, each channel's scale and the timebase written inside it, changing no acquisition setting, and which an F1-F5 key leaves too, the key of the workspace it hides doing nothing more.
+*** `core::REQ-DSO-322` (status not available): The instrument shall draw its LCD and its web page in the colour scheme (Leaf, Flint, Birch, Copper or Fjord), in the mode (Night, Day, High contrast or Dark room) and with or without the colour-blind traces that the VIEW tab's Colours, Mode and Colour-blind traces rows choose, each on its own, Flint in Night without them at the first power-on of an 800 x 480 instrument and after a factory reset, Leaf in Night on a larger screen; give an instrument whose saved settings name no known scheme its first power-on look; apply a choice at the next picture; keep a trace's colour the same in every scheme of a mode; keep the choices over a restart as instrument preferences that a saved setup and Default Setup leave as they are; and let the web page read and set the same settings.
+*** `core::REQ-DSO-323` (status not available): The instrument shall keep the place, the size and the content of everything on its LCD the same in every colour skin.
+*** `core::REQ-DSO-324` (status not available): The instrument shall draw its LCD's text in the typeface chosen in the VIEW tab's Typeface row, one of Standard, Mono, Serif, Condensed (the power-on typeface of an 800 x 480 instrument) and Rounded, whatever the colours; apply a choice at the next picture; keep everything on the screen at its place, and every text as whole, as in Standard; keep a reading's digits all as wide; keep the choice over a restart as an instrument preference that a saved setup and Default Setup leave as it is; say which typeface goes with the colour scheme without setting it; and let the web page read and set the same setting.
+*** `core::REQ-DSO-331` (status not available): The instrument shall draw every number of the Y-T plot's axes at the place of its value, whatever lies under the plot and however far it is zoomed; tell in the head the time a division that is drawn; number the time ruler in round steps of 1, 2, 2.5 or 5 from the trigger, with a 0 while the trigger is in view; and tell, zoomed, of what span the picture is a part.
+*** `core::REQ-DSO-332` (status not available): The instrument shall write the readings inside the Y-T plot without a ground of their own, in a row no trace runs through, at the plot's bottom, else at its top, else in a row the plot gives up; and keep them there until the better row has been free for a while; and write there too, while Readouts is on, each measurement chosen of a shown channel, in rows beside the standing Vpp and frequency.
+*** `core::REQ-DSO-333` (status not available): The instrument shall keep each of the head's figures in a place no figure's width moves; name a trigger that is no plain edge in words; tell the sample rate as each channel's when several are sampled; tell the frequency of the trigger's channel in every workspace; and tell in the foot every push of a knob that does something and the workspace key's next view, giving up the memory depth and the scales' words for them.
+*** `core::REQ-DSO-334` (status not available): The instrument shall, in the 800 x 480 frame, use the trigger's colour for the trigger only and the selection's colour for what is selected or being changed only; write what waits, works or is merely said in the text's own colours; write what is not in use now at a contrast of 4.5 to 1 at least; and give each workspace key's tag room clear of the column's edges in every typeface.
+*** `core::REQ-DSO-401` (status not available): The instrument shall show, on a scope with a touch screen and no F-keys, a head, a plot, a dock and at most one drawer at the right edge, each at the place given by one layout function.
+*** `core::REQ-DSO-402` (status not available): The instrument shall keep an open drawer off the plot and show the ten time divisions beside it, or, where the scope can do that neither by hardware nor by software fast enough, show eight of them and mark the cut.
+*** `core::REQ-DSO-403` (status not available): The instrument shall show one value for one thing on its touch layout, in every place that shows it.
+*** `core::REQ-DSO-404` (status not available): The instrument shall draw as the memory strip's window the part of the record that the plot shows, in every state.
+*** `core::REQ-DSO-405` (status not available): The instrument shall change a setting on a gesture on the plot only when the gesture is a drag of at least 13 px that starts on a grip or on the selected trace, or a gesture of two fingers that landed together and both move.
+*** `core::REQ-DSO-406` (status not available): The instrument shall cancel the gesture under way and restore the value that it changed on three or more contacts at once.
+*** `core::REQ-DSO-407` (status not available): The instrument shall record every change of a setting by touch, knob or key as one named step that can be undone and redone.
+*** `core::REQ-DSO-408` (status not available): The instrument shall mark every value on its touch layout that a knob turns now with the mark of that knob.
+*** `core::REQ-DSO-409` (status not available): The instrument shall meet the contrast and colour distance floors of the touch design in every skin of the touch layout.
+*** `core::REQ-DSO-410` (status not available): The instrument shall draw a reading of the touch layout at a size and place that do not depend on its value.
+*** `core::REQ-DSO-411` (status not available): The instrument shall draw text and marks on the plot of the touch layout without a filled backing.
+*** `core::REQ-DSO-412` (status not available): The instrument shall give every function of the settings sheets a place in the touch layout.
+*** `core::REQ-DSO-413` (status not available): The instrument shall treat a chosen packet, its bytes and its trace as one selection on the touch layout, from which a trigger can be set that names what it matches.
+*** `core::REQ-DSO-414` (status not available): The instrument shall put no limit on the rows of the touch layout's measurement table and keep the table in sight while a measurement is added.
+*** `core::REQ-DSO-416` (status not available): The instrument shall draw a steady touch picture with at most one allocation per frame, and work out the layout, the hit test and the gestures without allocating.
+*** `core::REQ-DSO-417` (status not available): The instrument shall show a notice of the touch layout in the head's notice place, one at a time, and end it as the touch design states.
 ** link LNK-FAM-006-CORE-WEB-UI (unchanged, *CLAIMED*: not yet reviewed) to `core::CAP-DSO-WEB-UI`: Operate and observe the instrument from a web browser and a phone on the network, with the same workspaces and settings as the front panel, and export calibrated waveforms.
 *** `core::REQ-DSO-023` (status not available): The instrument shall serve settings and binary frame data through the web endpoint and decode binary frame payloads for browser consumers.
 *** `core::REQ-DSO-069` (status not available): The instrument shall encode supported calibrated waveform export formats.
 *** `core::REQ-DSO-071` (status not available): The instrument shall render browser trace surfaces through the graphics pipeline.
 *** `core::REQ-DSO-1004` (status not available): The instrument shall draw, measure and list in its web client the channels and controls its scope capabilities declare.
-*** `core::REQ-DSO-161` (status not available): The instrument shall expose its default web assets and API routes and provide a client epoch claim checked by frame requests.
+*** `core::REQ-DSO-161` (status not available): The instrument shall expose its default web assets and API routes and provide a client epoch claim checked by every request of a page, so that a page another browser took over neither reads nor changes the scope.
 *** `core::REQ-DSO-162` (status not available): The instrument shall dispatch web control requests to acquisition, analog, panel and analysis owners with the validation implemented by each route.
 *** `core::REQ-DSO-202` (status not available): The instrument shall map record coordinates into browser viewports and support bounded zoom, pan, cursor and marker interactions.
 *** `core::REQ-DSO-204` (status not available): The instrument shall maintain browser display state and operator controls for acquisition, triggering, scale, view selection and device autoset.
-*** `core::REQ-DSO-219` (status not available): The instrument shall offer in its web app the same five workspaces with keyboard switching, a fixed instrument strip for run control, timebase, channels and trigger, and an all-settings view, replacing the single dock of cards.
+*** `core::REQ-DSO-219` (status not available): The instrument shall offer in its web app the same five workspaces with keyboard switching, a fixed instrument strip for run control, timebase, channels and trigger, and an all-settings view.
 *** `core::REQ-DSO-220` (status not available): The instrument shall serve a phone remote page that changes every setting through the sheet model without opening a sheet on the LCD, shows only control state, keeps a change history with undo, and keeps the phone awake where the browser allows.
+*** `core::REQ-DSO-301` (status not available): The instrument shall allow its web page one pending request per control, send one request per activation while a reply is pending, show the pending value apart from the confirmed one, restore the confirmed value and show the scope's reason beside the control when the scope refuses a change, read the scope's status again before offering a retry when an acknowledgement is lost, and send nothing, say why and show the value of before when a number field is left empty, holds no number or holds one outside its limits.
+*** `core::REQ-DSO-302` (status not available): The instrument shall never resend a toggle, a setup write or a master operation by itself after a timeout, a lost acknowledgement or a reconnection, sending it again only on a fresh operator activation.
+*** `core::REQ-DSO-303` (status not available): The instrument shall, when its web page loses the scope, keep the last picture marked stale with its frame identity and suspend every write, and on reconnecting check the page's client epoch (REQ-DSO-161), reload the capabilities and status before accepting fresh frames, and discard replies to the earlier session's requests. Every request of the web page and the phone remote ends after a stated time when it is not answered, and a control has one request on its way at a time and then sends its newest value.
+*** `core::REQ-DSO-304` (status not available): The instrument shall show the scope's acquisition state (running, waiting, triggered, Single armed, stopped, disconnected) on the LCD and the web page apart from the Run/Stop and Single actions, keep the final record and its frame number when stopped, show a previous record as previous while a trigger waits or Single is armed, and never label a previous, held or stale record as a fresh capture.
+*** `core::REQ-DSO-305` (status not available): The instrument shall hold the web page's displayed frame on Freeze without sending any acquisition command, label it Frozen with its original frame identity until it is released, keep showing the scope's acquisition state as it changes, let no reply already in flight replace the held frame, and send no Run on Unfreeze.
+*** `core::REQ-DSO-308` (status not available): The instrument shall lay its web page out on a desktop as a header with the workspace tabs in the panel's order (Scope, Bus, Spectrum, Measure, Compare, then Sound), a tall plot over its overview, a right-hand column of readings and inspectors, and the fixed bottom strip of REQ-DSO-219 (Acquire, Timebase, CH1, CH2, trigger) in the same place in every workspace, show both channels' eight readings in Scope without opening Measure, and keep each pane's size and every instrument setting when the workspace changes.
+*** `core::REQ-DSO-310` (status not available): The instrument shall zoom, pan and reset its view of a record on the LCD and the web page without sending any acquisition command, show the zoomed view's time per division apart from the hardware timebase, keep the overview's bracket on the visible interval of the same record, and offer a visible reset to the whole record.
+*** `core::REQ-DSO-313` (status not available): The instrument shall offer only the modes, depths and rates the connected scope reports, show the actual sample rate beside the depth, explain an unavailable choice (on the DL+ the external SRAM depth, BUS Stream and SOUND) where it is usually found, never substitute another mode silently, keep BUS packet decoding on a scope without Stream, and keep the current workspace when Alt+6 is pressed on a scope without SOUND.
+*** `core::REQ-DSO-314` (status not available): The instrument shall name the frame and extent of an export, write PNG from the plot as rendered and CSV from the held frame's arrays with their actual sample interval, stating any stride in the header and before a large export, refuse CSV with the reason when there are no sampled data, and on the LCD save the whole screen to USB on Print or say why it cannot.
+*** `core::REQ-DSO-317` (status not available): The instrument shall let a focused control or editor take Space, Enter and typed keys before any global shortcut, cancel an uncommitted edit, then close its editor, then restore a maximized pane on successive Esc, return focus to the control that opened an editor, and give every marker and cursor a keyboard route.
+*** `core::REQ-DSO-418` (status not available): The instrument shall offer in the web view of a touch scope the same drawers, names and values as on its screen.
 ** link LNK-FAM-006-SDS1000CML-FRONT-PANEL (unchanged, *CLAIMED*: not yet reviewed) to `sds1000cml::CAP-SDS-FRONT-PANEL`: Operate the instrument from its own front panel and LCD: task workspaces, settings sheets, knob tools, indicators, the screen saver and screen images.
-*** `sds1000cml::REQ-SDS-021` (status not available): The instrument shall render instrument data with bitmap text and scaled readout labels on an 800 by 480 RGB565 little-endian surface, export screen images, and present complete back buffers through the Linux framebuffer interface.
+*** `sds1000cml::REQ-SDS-021` (status not available): The instrument shall render instrument data with text and scaled readout labels on an 800 by 480 RGB565 little-endian surface, export screen images, and present complete back buffers through the Linux framebuffer interface.
 *** `sds1000cml::REQ-SDS-022` (status not available): The instrument shall expose panel actions only through capabilities supported by the selected fabric.
-*** `sds1000cml::REQ-SDS-135` (status not available): The instrument shall translate matrix edges and queued named actions into instrument commands, resynchronize knob state from authoritative snapshots and expose running, channel and mode indicators.
-*** `sds1000cml::REQ-SDS-136` (status not available): The instrument shall expose softkey menus, bounded control ladders, cursor and decode settings, and shared display state for rendering and setup restoration.
+*** `sds1000cml::REQ-SDS-135` (status not available): The instrument shall translate matrix edges, every knob detent the panel scan counts and queued named actions into instrument commands, resynchronize knob state from authoritative snapshots and expose running, channel and mode indicators.
+*** `sds1000cml::REQ-SDS-136` (status not available): The instrument shall expose settings sheets, bounded control ladders, cursor and decode settings, and shared display state for rendering and setup restoration.
 *** `sds1000cml::REQ-SDS-168` (status not available): The instrument shall assemble display state from acquisition and UI owners and render panel and screenshot surfaces from that state.
-*** `sds1000cml::REQ-SDS-211` (status not available): The instrument shall switch between the SCOPE, BUS, SPECTRUM, MEASURE and COMPARE workspaces with F1-F5 while no settings sheet is open, show them as a pictogram rail at most 30 px wide at the right edge of the LCD with the active one highlighted, and show the active workspace's next view when its key is pressed again.
+*** `sds1000cml::REQ-SDS-211` (status not available): The instrument shall switch between the SCOPE, BUS, SPECTRUM, MEASURE and COMPARE workspaces with F1-F5 while no settings sheet is open, show them as a rail of their names at most 36 px wide at the right edge of the LCD with the active one highlighted, and when the active workspace's key is pressed again show its other view in SCOPE and MEASURE and, in BUS and SPECTRUM, open a list of its views from which F1-F4 show the one they name, except that F5 pressed again in COMPARE opens the master review of REQ-SDS-218 and changes no view, and a key held down counts as one press, its auto-repeat ignored.
 *** `sds1000cml::REQ-SDS-212` (status not available): The instrument shall open a full-screen settings sheet on Menu On/Off or a menu key, with tabs that cover every setting and each row's options written out, pick the highlighted row's option with F1-F5, change tab with S/DIV, move rows with Adjust, close the sheet on the key of the open tab, and run actions only from labelled F-keys.
 *** `sds1000cml::REQ-SDS-213` (status not available): The instrument shall give Adjust and its push one job named on a tool line in each workspace, move the trigger position with Horizontal Position in every workspace until its push switches it to the workspace's second job named on the tool line (a second push, a workspace or view change or an opened sheet returning it to the trigger position, and the push centring the trigger where there is no second job), and keep the printed jobs of V/DIV, vertical Position, Level, S/DIV and their pushes (Variable, Zero, Zoom), with V/DIV and S/DIV turning the way their printed arcs show.
 *** `sds1000cml::REQ-SDS-221` (status not available): The instrument shall show only a small live scope drifting over a black LCD after no input has reached the panel for the Screen saver time, draw the LCD black and switch its backlight off after none has for the Screen off time, and let a key or knob on the scope that wakes the screen do nothing else.
 ** link LNK-FAM-006-SDS800XHD-DISPLAY-PANEL (unchanged, *CLAIMED*: not yet reviewed) to `sds800xhd::CAP-HD-DISPLAY-PANEL`: Show the core's user interface over the PL-drawn waveform layer and operate the instrument from its front panel.
-*** `sds800xhd::REQ-HD-007` (status not available): The instrument shall configure the map engine to draw the waveforms and draw only the user interface into the framebuffer.
+*** `sds800xhd::REQ-HD-007` (status not available): The instrument shall configure the map engine to draw the waveforms and draw only the user interface into the framebuffer, except in the views whose traces the layout gives to software.
 *** `sds800xhd::REQ-HD-008` (status not available): The instrument shall read the key matrix, the encoders and the touch panel and drive the key LEDs and the beeper.
+*** `sds800xhd::REQ-HD-017` (status not available): The instrument shall be able to draw its ten time divisions in 804 columns of the waveform plane and return to 1000.
+*** `sds800xhd::REQ-HD-018` (status not available): The instrument shall change the layout of the waveform plane and of its own picture in the same displayed frame, or blank the plane until they agree.
+*** `sds800xhd::REQ-HD-019` (status not available): The instrument shall pass every touch contact to the core with its number, place and time, pass on the end of each contact even after a lost report, a lost lift or a rest of 30 seconds, and take the touch screen up again when its device vanished.
+*** `sds800xhd::REQ-HD-020` (status not available): The instrument shall offer a check program, started by hand and not installed, that measures or asks its owner what the touch interface needs from the unit, writes one result file, makes no register write of its own but the documented ones of its table, and puts those registers back when it ends, dies or hangs.
 ** link LNK-FAM-006-SDS1000DL-FRONT-PANEL (unchanged, *CLAIMED*: not yet reviewed) to `sds1000dl::CAP-SDS-FRONT-PANEL`: Operate the instrument from its own front panel and LCD: task workspaces, settings sheets, knob tools, indicators, the screen saver and screen images.
-*** `sds1000dl::REQ-SDS-021` (status not available): The instrument shall render instrument data with bitmap text and scaled readout labels on an 800 by 480 RGB565 little-endian surface, export screen images, and present complete back buffers through the Linux framebuffer interface.
+*** `sds1000dl::REQ-SDS-021` (status not available): The instrument shall render instrument data with text and scaled readout labels on an 800 by 480 RGB565 little-endian surface, export screen images, and present complete back buffers through the Linux framebuffer interface.
 *** `sds1000dl::REQ-SDS-022` (status not available): The instrument shall expose panel actions only through capabilities supported by the selected fabric.
-*** `sds1000dl::REQ-SDS-135` (status not available): The instrument shall translate matrix edges and queued named actions into instrument commands, resynchronize knob state from authoritative snapshots and expose running, channel and mode indicators.
-*** `sds1000dl::REQ-SDS-136` (status not available): The instrument shall expose softkey menus, bounded control ladders, cursor and decode settings, and shared display state for rendering and setup restoration.
+*** `sds1000dl::REQ-SDS-135` (status not available): The instrument shall translate matrix edges, every knob detent the panel scan counts and queued named actions into instrument commands, resynchronize knob state from authoritative snapshots and expose running, channel and mode indicators.
+*** `sds1000dl::REQ-SDS-136` (status not available): The instrument shall expose settings sheets, bounded control ladders, cursor and decode settings, and shared display state for rendering and setup restoration.
 *** `sds1000dl::REQ-SDS-168` (status not available): The instrument shall assemble display state from acquisition and UI owners and render panel and screenshot surfaces from that state.
-*** `sds1000dl::REQ-SDS-211` (status not available): The instrument shall switch between the SCOPE, BUS, SPECTRUM, MEASURE and COMPARE workspaces with F1-F5 while no settings sheet is open, show them as a pictogram rail at most 30 px wide at the right edge of the LCD with the active one highlighted, and show the active workspace's next view when its key is pressed again.
+*** `sds1000dl::REQ-SDS-211` (status not available): The instrument shall switch between the SCOPE, BUS, SPECTRUM, MEASURE and COMPARE workspaces with F1-F5 while no settings sheet is open, show them as a rail of their names at most 36 px wide at the right edge of the LCD with the active one highlighted, and when the active workspace's key is pressed again show its other view in SCOPE and MEASURE and, in BUS and SPECTRUM, open a list of its views from which F1-F4 show the one they name, except that F5 pressed again in COMPARE opens the master review of REQ-SDS-218 and changes no view, and a key held down counts as one press, its auto-repeat ignored.
 *** `sds1000dl::REQ-SDS-212` (status not available): The instrument shall open a full-screen settings sheet on Menu On/Off or a menu key, with tabs that cover every setting and each row's options written out, pick the highlighted row's option with F1-F5, change tab with S/DIV, move rows with Adjust, close the sheet on the key of the open tab, and run actions only from labelled F-keys.
 *** `sds1000dl::REQ-SDS-213` (status not available): The instrument shall give Adjust and its push one job named on a tool line in each workspace, move the trigger position with Horizontal Position in every workspace until its push switches it to the workspace's second job named on the tool line (a second push, a workspace or view change or an opened sheet returning it to the trigger position, and the push centring the trigger where there is no second job), and keep the printed jobs of V/DIV, vertical Position, Level, S/DIV and their pushes (Variable, Zero, Zoom), with V/DIV and S/DIV turning the way their printed arcs show.
 *** `sds1000dl::REQ-SDS-221` (status not available): The instrument shall show only a small live scope drifting over a black LCD after no input has reached the panel for the Screen saver time, draw the LCD black and switch its backlight off after none has for the Screen off time, and let a key or knob on the scope that wakes the screen do nothing else.

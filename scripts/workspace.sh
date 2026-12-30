@@ -8,9 +8,9 @@
 # A checkout already in DIR (a clone or a git worktree) is used as it is (no
 # fetch, no branch switch), so local work sees the working trees of the
 # sibling repositories. A missing one is cloned at DSO_CORE_REF (default
-# main), SDS1000CML_REF (default main, where the SDS1000CML+ model
-# composes the core), SDS1000DL_REF (default main) or SDS800XHD_REF
-# (default main).
+# main), SDS1000_BOARD_REF (default main), SDS1000CML_REF (default main,
+# where the SDS1000CML+ model composes the core), SDS1000DL_REF (default
+# main) or SDS800XHD_REF (default main).
 #
 # Every composed repository must be public: the clone is anonymous, and a
 # repository that is private or missing fails the script with its name.
@@ -37,6 +37,7 @@ checkout() { # name ref
   fi
 }
 checkout open-dso-core "${DSO_CORE_REF:-main}"
+checkout open-sds1000-board "${SDS1000_BOARD_REF:-main}"
 checkout open-sds1000cml "${SDS1000CML_REF:-main}"
 checkout open-sds1000dl "${SDS1000DL_REF:-main}"
 checkout open-sds800xhd "${SDS800XHD_REF:-main}"
@@ -46,6 +47,8 @@ schemaVersion: 2
 replacements:
 - module: github.com/labeth/open-dso-core/model@v0
   path: ./open-dso-core/model
+- module: github.com/labeth/open-sds1000-board/model@v0
+  path: ./open-sds1000-board/model
 - module: github.com/labeth/open-sds1000cml/model@v0
   path: ./open-sds1000cml/model
 - module: github.com/labeth/open-sds1000dl/model@v0
